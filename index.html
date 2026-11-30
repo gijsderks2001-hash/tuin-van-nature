@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="nl" data-type="service" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tuin van Nature: tuinontwerp voor natuurlijke tuinen</title>
+<meta name="description" content="Tuinontwerpbureau voor natuurlijke en landschappelijke tuinen met inheemse beplanting, een levende bodem en ruimte voor water en dieren.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tuin van Nature: tuinontwerp voor natuurlijke tuinen">
+<meta property="og:description" content="Natuurlijke tuinontwerpen in vijf stappen, van kennismaking tot beplantingsplan.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f7f5ee">
+<!-- <link rel="canonical" href="https://[domein van Tuin van Nature]/"> -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f7f5ee; --p-surface: #ecebdf; --p-ink: #23291c; --p-muted: #5d6452;
+  --p-accent: #4c6a2a; --p-accent-ink: #f7f5ee; --p-action: #4c6a2a; --p-action-ink: #f7f5ee;
+  --p-inv-bg: #23291c; --p-inv-surface: #2f3528; --p-inv-ink: #f7f5ee; --p-inv-muted: #9fa197;
+  --p-inv-accent: #f7f5ee; --p-inv-accent-ink: #23291c; --p-inv-action: #f7f5ee; --p-inv-action-ink: #23291c;
+  --font-display: "Rethink Sans", system-ui, sans-serif;
+  --font-text: "Rethink Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the logo, the botanical line drawings (the client's chosen look) and one --p-h per card group -->
+<style>
+  /* logo: the redrawn mark beside the name; "van" in the logo's light green, as the logo sets it */
+  .nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 40px; height: 30px; flex: none; }
+  .logo-van { color: #557a2c; }
+
+  /* the line drawings: fine green ink, as in the logo; decoration only (aria-hidden) */
+  .art { display: block; fill: none; stroke: #6f9a3a; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .art__dots { fill: #6f9a3a; stroke: none; }
+  .art__trail { stroke-dasharray: 2 5; stroke: #9bbf4f; }
+  .art .bf path, .art .bee path, .art .bee ellipse { stroke: #4c6a2a; }
+  .art .bf__wing path { fill: color-mix(in oklab, #9bbf4f 35%, transparent); }
+  .art .bee ellipse { fill: color-mix(in oklab, #d9b44a 45%, transparent); }
+
+  /* hero: the meadow drawing grows once on load at the foot of the text column */
+  .hero--split .hero__text { display: flex; flex-direction: column; }
+  .tvn-art { margin-top: auto; width: min(100%, 460px); padding-top: var(--s-6); }
+  .art--hero .art__ln { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .art--hero .art__ln { animation: art-grow 2.4s cubic-bezier(.33,0,.2,1) .35s both; }
+    .art--hero .art__dots, .art--hero .art__trail { animation: art-fade .8s ease 2.2s both; }
+    .art--hero .art__bf { animation: art-fade .6s ease 2.4s both; }
+    /* the butterfly keeps beating its wings, slowly */
+    .art .bf__wing { transform-box: fill-box; animation: bf-beat 2.8s ease-in-out 3s infinite; }
+    .art .bf__wing--l { transform-origin: right center; }
+    .art .bf__wing--r { transform-origin: left center; }
+    .art .bee__w { animation: bee-buzz .18s linear infinite alternate; transform-box: fill-box; transform-origin: bottom center; }
+  }
+  @keyframes art-grow { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes art-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes bf-beat { 0%, 70%, 100% { transform: scaleX(1); } 80% { transform: scaleX(.35); } 90% { transform: scaleX(1); } }
+  @keyframes bee-buzz { from { transform: scaleY(1); } to { transform: scaleY(.6); } }
+  @media (max-width: 1023px) { .tvn-art { display: none; } }
+
+  /* the statement: a tall umbel drawing on the right, inside the wrap */
+  #visie .wrap { position: relative; }
+  #visie .t-label { font-size: var(--t-lead); font-weight: 500; color: var(--p-accent); margin-bottom: var(--s-3); }
+  #visie .art--side { position: absolute; right: 0; bottom: 0; height: min(100%, 560px); width: auto; z-index: -1; }
+  @media (max-width: 1023px) { #visie .art--side { height: 320px; opacity: .55; } }
+
+  /* the four values: one panel height */
+  #natuur .panel { --p-h: 300px; }
+  @media (max-width: 639px) { #natuur .panel { --p-h: 168px; } }
+
+  /* inspiration: four portrait photographs, line to line */
+  .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
+  .wall > img:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); }
+  .wall > img:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+  .wall > img { display: block; width: 100%; height: auto; aspect-ratio: 31 / 48; object-fit: cover; }
+  @media (min-width: 640px) and (max-width: 1023px) { .wall > img { aspect-ratio: 1 / 1; } }
+  @media (max-width: 639px) { .wall > img { aspect-ratio: 4 / 5; } }
+  @media (max-width: 1023px) {
+    .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .wall > img:first-child { border-radius: var(--r-lg) 0 0 0; } .wall > img:nth-child(2) { border-radius: 0 var(--r-lg) 0 0; }
+    .wall > img:nth-child(3) { border-radius: 0 0 0 var(--r-lg); } .wall > img:last-child { border-radius: 0 0 var(--r-lg) 0; }
+  }
+
+  /* werkwijze under 1280: the five steps read full width, the photograph under them, two screens */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #werkwijze { --h: 2; }
+    #werkwijze [data-peek] > .rows, #werkwijze [data-peek] > .frame { grid-column: 1 / -1; }
+    #werkwijze [data-peek] > .frame { height: 440px; margin-top: var(--s-6); }
+  }
+  /* the smallest phones: the long step list and the about text grow past their screens instead of running into the next section */
+  @media (max-width: 379px) { #werkwijze, #over { height: auto; min-height: calc(var(--hm, 1) * 100lvh); } #werkwijze .wrap > .fill, #over .wrap > .fill { flex: 1 0 auto; } #werkwijze .grid.fill > .frame--fill, #over .grid.fill > .frame--fill { flex: none; height: 240px; } }
+
+  /* FAQ: a small tuft under the heading */
+  #vragen .art--tuft { width: 200px; margin-top: var(--s-7); }
+  @media (max-width: 1023px) { #vragen .art--tuft { display: none; } }
+
+  /* footer: the client's own logo file; multiply drops its white ground onto the page ground */
+  .footer__brand { background: var(--bg); }
+  .footer__logo { display: block; width: 200px; height: auto; mix-blend-mode: multiply; clip-path: inset(3%); }
+  /* placeholders the client fills in: marked in the logo's green instead of the kit's red, so the draft reads as a draft */
+  [data-placeholder] { outline: 1.5px dashed #9bbf4f !important; outline-offset: 3px; background: color-mix(in oklab, #9bbf4f 14%, transparent); border-radius: 4px; }
+  #close-h { hyphens: manual; max-width: 22ch; }
+  .contact-list { display: grid; gap: var(--s-2); }
+</style>
+</head>
+<body>
+<!-- type: service (tuinontwerpbureau)
+     deal: hero split, nav nav-split, close close-photo, footer footer-columns (footer-dark dealt; redealt so the client's
+     logo file sits on a light ground), rhythm space, buttons solid, mark: the client's own logo (redrawn as SVG)
+     palette: the client's logo greens on a warm paper ground (start.mjs brand); type rethink
+     moments: word-highlight in #visie -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Naar de inhoud</a>
+    <a class="nav__logo" href="#top" aria-label="Tuin van Nature, naar boven"><svg class="logo-mark" viewBox="0 0 64 48" aria-hidden="true" focusable="false"><path d="M30 6a22 22 0 0 1 30 20" fill="none" stroke="#9bbf4f" stroke-width="2.2" stroke-linecap="round"/><path d="M14 40c10-7 26-9 46-6-14 1-24 4-30 9z" fill="#9bbf4f"/><path d="M6 44c8-6 20-8 32-6-10 1-18 3-24 7z" fill="#5f8a2e"/><path d="M45 34v-9" stroke="#4c6a2a" stroke-width="2" stroke-linecap="round"/><circle cx="45" cy="21" r="7.5" fill="#6f9a3a"/><circle cx="40" cy="23" r="5" fill="#6f9a3a"/><circle cx="50.5" cy="23" r="5" fill="#6f9a3a"/><path d="M10 40c0-8 2-15 4-20M14 40c1-7 4-12 8-15M8 40c-1-5-3-9-6-11M18 40c2-5 6-8 10-9" fill="none" stroke="#4c6a2a" stroke-width="1.5" stroke-linecap="round"/><g fill="#4c6a2a"><circle cx="14" cy="19" r="1.4"/><circle cx="11.5" cy="20" r="1.2"/><circle cx="16.5" cy="20" r="1.2"/><circle cx="22" cy="24.5" r="1.2"/><circle cx="24" cy="25.5" r="1"/></g><path d="M27 12c-2-3-5-3-5-1s3 2 5 1zm0 0c2-3 5-3 5-1s-3 2-5 1z" fill="#9bbf4f"/></svg><span>Tuin <span class="logo-van">van</span> nature</span></a>
+    <nav class="nav__links" aria-label="Hoofdmenu">
+      <div class="nav__item">
+        <a class="nav__link" href="#werkwijze">Werkwijze <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#natuur">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f112958315-500.jpg" alt="Een atalanta op een rode zonnehoed" data-source="stand-in" data-subject="vlinder op zonnehoed" width="1280" height="864" loading="lazy" decoding="async"></div>
+              <span class="t-card">Ruimte voor natuur</span>
+              <span class="t-small muted">Bodem, water, planten en dieren</span>
+            </a>
+            <a class="menu-card span-3" href="#werkwijze">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f131781725-500.jpg" alt="Een getekende tuinplattegrond op papier" data-source="stand-in" data-subject="tuinplattegrond" width="1280" height="884" loading="lazy" decoding="async"></div>
+              <span class="t-card">Vijf stappen</span>
+              <span class="t-small muted">Van kennismaking tot beplantingsplan</span>
+            </a>
+            <a class="menu-card span-3" href="#tuinen">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f71591160-500.jpg" alt="Een tuinvijver met waterlelies tussen grassen en struiken" data-source="stand-in" data-subject="tuinvijver" width="1280" height="854" loading="lazy" decoding="async"></div>
+              <span class="t-card">Inspiratie</span>
+              <span class="t-small muted">Borders, paden en water</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#over">Over</a></div>
+      <div class="nav__item"><a class="nav__link" href="#vragen">Vragen</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#contact">Plan een kennismaking</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Tuinontwerp voor natuurlijke tuinen</h1>
+        <p class="hero__lead">Tuinen met inheemse beplanting, een levende bodem en ruimte voor water en dieren. In vijf stappen van kennismaking tot beplantingsplan.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#contact">Plan een kennismaking<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#werkwijze">Bekijk de werkwijze</a></div>
+        <div class="tvn-art"><svg class="art art--hero" viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path class="art__ln" pathLength="1" d="M170 260Q163.6 144.5 188 50M188 50L155.1 42.3M155.1 42.3L146 39.1M155.1 42.3L148.9 36.7M155.1 42.3L152.8 35.4M155.1 42.3L157.3 35.4M155.1 42.3L161.3 36.7M155.1 42.3L164.1 39.1M188 50L160.7 34.7M160.7 34.7L151.7 31.5M160.7 34.7L155.4 28.7M160.7 34.7L160.7 27.6M160.7 34.7L166 28.7M160.7 34.7L169.7 31.5M188 50L167.2 25.9M167.2 25.9L158.1 22.7M167.2 25.9L161.9 19.9M167.2 25.9L167.2 18.9M167.2 25.9L172.5 19.9M167.2 25.9L176.2 22.7M188 50L179.5 23.4M179.5 23.4L170.5 20.2M179.5 23.4L173.3 17.8M179.5 23.4L177.3 16.5M179.5 23.4L181.7 16.5M179.5 23.4L185.7 17.8M179.5 23.4L188.5 20.2M188 50L196.2 25.9M196.2 25.9L187.1 22.7M196.2 25.9L190 20.3M196.2 25.9L194 19M196.2 25.9L198.4 19M196.2 25.9L202.4 20.3M196.2 25.9L205.2 22.7M188 50L213.4 23.5M213.4 23.5L204.4 20.3M213.4 23.5L207.2 17.9M213.4 23.5L211.2 16.6M213.4 23.5L215.6 16.6M213.4 23.5L219.6 17.9M213.4 23.5L222.4 20.3M188 50L225.2 31.3M225.2 31.3L216.2 28.1M225.2 31.3L219.9 25.2M225.2 31.3L225.2 24.2M225.2 31.3L230.5 25.2M225.2 31.3L234.2 28.1M188 50L227.9 40.6M227.9 40.6L218.9 37.4M227.9 40.6L221.7 35M227.9 40.6L225.7 33.7M227.9 40.6L230.1 33.7M227.9 40.6L234.1 35M227.9 40.6L236.9 37.4M170.2 197q-22 -8 -34 -30q18 4 34 30M250 260Q250.5 172 280 100M280 100L246.7 92.7M246.7 92.7L240 90.3M246.7 92.7L244 87.8M246.7 92.7L249.4 87.8M246.7 92.7L253.4 90.3M280 100L257.9 87.4M257.9 87.4L251.2 85M257.9 87.4L255.2 82.5M257.9 87.4L260.6 82.5M257.9 87.4L264.6 85M280 100L266.9 78.3M266.9 78.3L260.2 76M266.9 78.3L262.3 74.2M266.9 78.3L265.2 73.2M266.9 78.3L268.5 73.2M266.9 78.3L271.4 74.2M266.9 78.3L273.5 76M280 100L280.1 82.3M280.1 82.3L273.4 79.9M280.1 82.3L275.5 78.2M280.1 82.3L278.4 77.2M280.1 82.3L281.7 77.2M280.1 82.3L284.7 78.2M280.1 82.3L286.7 79.9M280 100L293.1 79.7M293.1 79.7L286.5 77.3M293.1 79.7L289.2 75.2M293.1 79.7L293.1 74.4M293.1 79.7L297 75.2M293.1 79.7L299.8 77.3M280 100L306.2 84.8M306.2 84.8L299.6 82.4M306.2 84.8L303.6 79.9M306.2 84.8L308.9 79.9M306.2 84.8L312.9 82.4M280 100L303.5 93.5M303.5 93.5L296.9 91.2M303.5 93.5L300.9 88.6M303.5 93.5L306.2 88.6M303.5 93.5L310.2 91.2M253.8 212q-22 -8 -34 -30q18 4 34 30M110 260Q107.6 188.5 84 130M84 130L57.6 123.5M57.6 123.5L52.1 121.6M57.6 123.5L55.4 119.5M57.6 123.5L59.8 119.5M57.6 123.5L63.1 121.6M84 130L62.8 119.5M62.8 119.5L57.4 117.5M62.8 119.5L59.6 115.8M62.8 119.5L62.8 115.2M62.8 119.5L66.1 115.8M62.8 119.5L68.3 117.5M84 130L70 116.5M70 116.5L64.5 114.6M70 116.5L66.8 112.8M70 116.5L70 112.2M70 116.5L73.2 112.8M70 116.5L75.5 114.6M84 130L77.1 116.4M77.1 116.4L71.6 114.5M77.1 116.4L73.8 112.8M77.1 116.4L77.1 112.1M77.1 116.4L80.3 112.8M77.1 116.4L82.5 114.5M84 130L84.4 115.5M84.4 115.5L78.9 113.6M84.4 115.5L82.2 111.5M84.4 115.5L86.6 111.5M84.4 115.5L89.9 113.6M84 130L91.5 115.1M91.5 115.1L86 113.2M91.5 115.1L88.3 111.4M91.5 115.1L91.5 110.8M91.5 115.1L94.7 111.4M91.5 115.1L97 113.2M84 130L99.2 114.9M99.2 114.9L93.7 113M99.2 114.9L96 111.2M99.2 114.9L99.2 110.6M99.2 114.9L102.4 111.2M99.2 114.9L104.7 113M84 130L101.4 121M101.4 121L95.9 119M101.4 121L98.2 117.3M101.4 121L101.4 116.7M101.4 121L104.6 117.3M101.4 121L106.9 119M84 130L109.1 123.9M109.1 123.9L103.6 122M109.1 123.9L105.3 120.5M109.1 123.9L107.7 119.7M109.1 123.9L110.4 119.7M109.1 123.9L112.9 120.5M109.1 123.9L114.6 122M106.2 221q-22 -8 -34 -30q18 4 34 30M56 260Q45 194.3 -18.1 150.5M57 260Q48.8 207.3 -17 172.2M58 260Q52.5 196.7 9.9 154.5M59 260Q56.3 208 42.5 173.4M60 260Q60 219.4 66.6 192.4M61 260Q63.8 191.3 95.9 145.5M62 260Q67.5 212.8 107.6 181.4M63 260Q71.3 216.9 137.9 188.2M64 260Q75 206.8 150.2 171.3M316 260Q299 217.3 181.5 188.8M316.8 260Q303.2 197.6 234 156M317.6 260Q307.4 192.2 256.3 147M318.4 260Q311.6 193.8 267 149.7M319.2 260Q315.8 200.7 307.2 161.2M320 260Q320 194.9 300.5 151.5M320.8 260Q324.2 191 348.5 145M321.6 260Q328.4 198 361.7 156.6M322.4 260Q332.6 207 373.8 171.6M323.2 260Q336.8 204.1 421.2 166.8M324 260Q341 215.2 436.8 185.3M426 260Q418 234.5 348.4 217.4M427.3 260Q422 228.4 400.3 207.4M428.7 260Q426 229.6 415.7 209.3M430 260Q430 227 424.6 204.9M431.3 260Q434 216.7 454.5 187.9M432.7 260Q438 225.4 476.4 202.4M434 260Q442 234.7 493.1 217.9"/><g class="art__dots"><circle cx="146" cy="39.1" r="1.9"/><circle cx="148.9" cy="36.7" r="2"/><circle cx="152.8" cy="35.4" r="2"/><circle cx="157.3" cy="35.4" r="2"/><circle cx="161.3" cy="36.7" r="1.8"/><circle cx="164.1" cy="39.1" r="1.8"/><circle cx="151.7" cy="31.5" r="2.1"/><circle cx="155.4" cy="28.7" r="2.3"/><circle cx="160.7" cy="27.6" r="1.9"/><circle cx="166" cy="28.7" r="1.7"/><circle cx="169.7" cy="31.5" r="1.8"/><circle cx="158.1" cy="22.7" r="2"/><circle cx="161.9" cy="19.9" r="1.8"/><circle cx="167.2" cy="18.9" r="1.8"/><circle cx="172.5" cy="19.9" r="2.2"/><circle cx="176.2" cy="22.7" r="1.6"/><circle cx="170.5" cy="20.2" r="1.6"/><circle cx="173.3" cy="17.8" r="1.9"/><circle cx="177.3" cy="16.5" r="2.3"/><circle cx="181.7" cy="16.5" r="2"/><circle cx="185.7" cy="17.8" r="1.7"/><circle cx="188.5" cy="20.2" r="2.1"/><circle cx="187.1" cy="22.7" r="1.6"/><circle cx="190" cy="20.3" r="2.2"/><circle cx="194" cy="19" r="2.2"/><circle cx="198.4" cy="19" r="2.4"/><circle cx="202.4" cy="20.3" r="1.8"/><circle cx="205.2" cy="22.7" r="1.7"/><circle cx="204.4" cy="20.3" r="2.4"/><circle cx="207.2" cy="17.9" r="2.2"/><circle cx="211.2" cy="16.6" r="1.9"/><circle cx="215.6" cy="16.6" r="1.8"/><circle cx="219.6" cy="17.9" r="2.1"/><circle cx="222.4" cy="20.3" r="1.6"/><circle cx="216.2" cy="28.1" r="2.3"/><circle cx="219.9" cy="25.2" r="1.6"/><circle cx="225.2" cy="24.2" r="2.1"/><circle cx="230.5" cy="25.2" r="2.4"/><circle cx="234.2" cy="28.1" r="2"/><circle cx="218.9" cy="37.4" r="1.9"/><circle cx="221.7" cy="35" r="2.3"/><circle cx="225.7" cy="33.7" r="2.4"/><circle cx="230.1" cy="33.7" r="1.9"/><circle cx="234.1" cy="35" r="2.2"/><circle cx="236.9" cy="37.4" r="2"/><circle cx="240" cy="90.3" r="1.9"/><circle cx="244" cy="87.8" r="2"/><circle cx="249.4" cy="87.8" r="1.9"/><circle cx="253.4" cy="90.3" r="2"/><circle cx="251.2" cy="85" r="2.1"/><circle cx="255.2" cy="82.5" r="2"/><circle cx="260.6" cy="82.5" r="2.3"/><circle cx="264.6" cy="85" r="1.7"/><circle cx="260.2" cy="76" r="2.1"/><circle cx="262.3" cy="74.2" r="1.9"/><circle cx="265.2" cy="73.2" r="2.3"/><circle cx="268.5" cy="73.2" r="2.1"/><circle cx="271.4" cy="74.2" r="2"/><circle cx="273.5" cy="76" r="1.8"/><circle cx="273.4" cy="79.9" r="2.1"/><circle cx="275.5" cy="78.2" r="2.3"/><circle cx="278.4" cy="77.2" r="1.7"/><circle cx="281.7" cy="77.2" r="1.7"/><circle cx="284.7" cy="78.2" r="2.4"/><circle cx="286.7" cy="79.9" r="2.2"/><circle cx="286.5" cy="77.3" r="2.3"/><circle cx="289.2" cy="75.2" r="2"/><circle cx="293.1" cy="74.4" r="2"/><circle cx="297" cy="75.2" r="1.8"/><circle cx="299.8" cy="77.3" r="1.7"/><circle cx="299.6" cy="82.4" r="2.2"/><circle cx="303.6" cy="79.9" r="1.9"/><circle cx="308.9" cy="79.9" r="2.3"/><circle cx="312.9" cy="82.4" r="1.9"/><circle cx="296.9" cy="91.2" r="2"/><circle cx="300.9" cy="88.6" r="1.8"/><circle cx="306.2" cy="88.6" r="2.2"/><circle cx="310.2" cy="91.2" r="1.9"/><circle cx="52.1" cy="121.6" r="2.1"/><circle cx="55.4" cy="119.5" r="2"/><circle cx="59.8" cy="119.5" r="1.8"/><circle cx="63.1" cy="121.6" r="1.8"/><circle cx="57.4" cy="117.5" r="1.8"/><circle cx="59.6" cy="115.8" r="2"/><circle cx="62.8" cy="115.2" r="2"/><circle cx="66.1" cy="115.8" r="1.7"/><circle cx="68.3" cy="117.5" r="2.1"/><circle cx="64.5" cy="114.6" r="1.8"/><circle cx="66.8" cy="112.8" r="2.2"/><circle cx="70" cy="112.2" r="1.9"/><circle cx="73.2" cy="112.8" r="1.7"/><circle cx="75.5" cy="114.6" r="2.1"/><circle cx="71.6" cy="114.5" r="2.3"/><circle cx="73.8" cy="112.8" r="1.9"/><circle cx="77.1" cy="112.1" r="1.7"/><circle cx="80.3" cy="112.8" r="2.3"/><circle cx="82.5" cy="114.5" r="2.3"/><circle cx="78.9" cy="113.6" r="1.8"/><circle cx="82.2" cy="111.5" r="1.8"/><circle cx="86.6" cy="111.5" r="2.3"/><circle cx="89.9" cy="113.6" r="2.2"/><circle cx="86" cy="113.2" r="2"/><circle cx="88.3" cy="111.4" r="2.2"/><circle cx="91.5" cy="110.8" r="1.6"/><circle cx="94.7" cy="111.4" r="2.2"/><circle cx="97" cy="113.2" r="2.2"/><circle cx="93.7" cy="113" r="2.1"/><circle cx="96" cy="111.2" r="1.6"/><circle cx="99.2" cy="110.6" r="2.3"/><circle cx="102.4" cy="111.2" r="2.4"/><circle cx="104.7" cy="113" r="2.3"/><circle cx="95.9" cy="119" r="2"/><circle cx="98.2" cy="117.3" r="2.4"/><circle cx="101.4" cy="116.7" r="2.2"/><circle cx="104.6" cy="117.3" r="2"/><circle cx="106.9" cy="119" r="1.7"/><circle cx="103.6" cy="122" r="1.9"/><circle cx="105.3" cy="120.5" r="1.7"/><circle cx="107.7" cy="119.7" r="2"/><circle cx="110.4" cy="119.7" r="2.4"/><circle cx="112.9" cy="120.5" r="2.3"/><circle cx="114.6" cy="122" r="1.7"/></g><path class="art__trail" d="M300 120c30 -40 70 -10 90 -40s40 -40 70 -30"/><g class="art__bf" transform="translate(467 44) rotate(18)"><g class="bf"><g class="bf__wing bf__wing--l"><path d="M0 0C-7.5 -17.5 -25 -20 -22.5 -6.25C-21.25 2.5 -10 2.5 0 0ZM0 0C-6.25 5 -16.25 13.75 -10 16.25C-5 17.5 -1.25 8.75 0 0Z"/></g><g class="bf__wing bf__wing--r"><path d="M0 0C7.5 -17.5 25 -20 22.5 -6.25C21.25 2.5 10 2.5 0 0ZM0 0C6.25 5 16.25 13.75 10 16.25C5 17.5 1.25 8.75 0 0Z"/></g><path d="M0 -3.75L0 10M0 -3.75Q-3.75 -11.25 -6.25 -12.5M0 -3.75Q3.75 -11.25 6.25 -12.5"/></g></g></svg></div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <!-- stand-in: replace with a photograph of a garden Tuin van Nature designed -->
+        <img src="assets/img/photo-f138174851.jpg" srcset="assets/img/photo-f138174851-500.jpg 500w, assets/img/photo-f138174851-960.jpg 960w, assets/img/photo-f138174851.jpg 1280w" sizes="(max-width: 639px) 100vw, 80vw" width="1280" height="960" alt="Een natuurlijke tuin met siergrassen, vaste planten en een grindpad" style="--ly-pos: 50% 60%" fetchpriority="high" data-source="stand-in" data-subject="natuurlijke tuin met grassen" decoding="async">
+        <div class="ly-float">
+          <div class="ly-float__row"><span class="ly-live">Stap 5</span><span>Beplantingsplan</span></div>
+          <div class="ly-float__title">Soorten, aantallen en plekken van elke plant</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="visie" data-moment="word-highlight" aria-label="Visie">
+    <div class="wrap">
+      <p class="t-label">Onze visie</p>
+      <p class="mo-wh__text">Een tuin is meer dan een mooie buitenruimte. Het is een plek waar mens, plant en dier samenleven. Daarom zetten we de natuur niet naar onze hand, maar <strong>werken we met de natuur samen</strong>.</p>
+      <svg class="art art--side" viewBox="0 0 320 570" aria-hidden="true" focusable="false"><path class="art__ln" d="M150 560Q138 301.5 140 90M140 90L78.4 75.3M78.4 75.3L64.7 70.4M78.4 75.3L72.9 65.3M78.4 75.3L84 65.3M78.4 75.3L92.2 70.4M140 90L88.1 58.5M88.1 58.5L74.4 53.6M88.1 58.5L78.7 50M88.1 58.5L84.8 48M88.1 58.5L91.5 48M88.1 58.5L97.6 50M88.1 58.5L101.8 53.6M140 90L116.1 52.1M116.1 52.1L102.4 47.2M116.1 52.1L108.1 42.9M116.1 52.1L116.1 41.3M116.1 52.1L124.2 42.9M116.1 52.1L129.8 47.2M140 90L138.4 56.9M138.4 56.9L124.6 52M138.4 56.9L130.3 47.7M138.4 56.9L138.4 46.1M138.4 56.9L146.4 47.7M138.4 56.9L152.1 52M140 90L167.6 52.9M167.6 52.9L153.9 48M167.6 52.9L159.6 43.7M167.6 52.9L167.6 42.1M167.6 52.9L175.7 43.7M167.6 52.9L181.4 48M140 90L183.6 64M183.6 64L169.9 59.1M183.6 64L174.2 55.5M183.6 64L180.3 53.5M183.6 64L187 53.5M183.6 64L193.1 55.5M183.6 64L197.4 59.1M140 90L200.4 76.8M200.4 76.8L186.6 72M200.4 76.8L194.8 66.8M200.4 76.8L205.9 66.8M200.4 76.8L214.1 72M145.2 419q-22 -8 -34 -30q18 4 34 30M190 560Q206.2 378.5 230 230M230 230L185.8 218.4M185.8 218.4L176 214.9M185.8 218.4L179 212.3M185.8 218.4L183.4 210.8M185.8 218.4L188.2 210.8M185.8 218.4L192.5 212.3M185.8 218.4L195.6 214.9M230 230L195.4 210.7M195.4 210.7L185.6 207.2M195.4 210.7L188.7 204.6M195.4 210.7L193 203.2M195.4 210.7L197.8 203.2M195.4 210.7L202.2 204.6M195.4 210.7L205.2 207.2M230 230L205.6 202.9M205.6 202.9L195.8 199.5M205.6 202.9L201.6 195.8M205.6 202.9L209.5 195.8M205.6 202.9L215.4 199.5M230 230L220.8 197.1M220.8 197.1L211 193.6M220.8 197.1L214 191M220.8 197.1L218.4 189.6M220.8 197.1L223.2 189.6M220.8 197.1L227.5 191M220.8 197.1L230.6 193.6M230 230L238.1 202.2M238.1 202.2L228.3 198.7M238.1 202.2L232.3 195.7M238.1 202.2L238.1 194.5M238.1 202.2L243.8 195.7M238.1 202.2L247.9 198.7M230 230L249.5 208.9M249.5 208.9L239.7 205.4M249.5 208.9L243.8 202.3M249.5 208.9L249.5 201.2M249.5 208.9L255.3 202.3M249.5 208.9L259.3 205.4M230 230L262 213.9M262 213.9L252.2 210.4M262 213.9L255.3 207.9M262 213.9L259.6 206.4M262 213.9L264.4 206.4M262 213.9L268.8 207.9M262 213.9L271.8 210.4M230 230L266.9 222M266.9 222L257.1 218.5M266.9 222L263 214.8M266.9 222L270.9 214.8M266.9 222L276.7 218.5M199.7 461q-22 -8 -34 -30q18 4 34 30M116 560Q102 462.9 2.8 398.2M116.9 560Q106 470 48.2 409.9M117.8 560Q110 453.7 70.6 382.9M118.7 560Q114 464.4 86.6 400.6M119.6 560Q118 467.1 110.2 405.2M120.4 560Q122 446.5 135.9 370.9M121.3 560Q126 469.9 150.5 409.8M122.2 560Q130 446.1 179 370.1M123.1 560Q134 487.7 218.4 439.5M124 560Q138 473.4 228.5 415.7M226 560Q218 472.7 157.7 414.5M227.3 560Q222 484.4 195.3 434M228.7 560Q226 485.5 216.9 435.8M230 560Q230 479.8 226.3 426.3M231.3 560Q234 495.4 243.6 452.4M232.7 560Q238 508.8 283.1 474.6M234 560Q242 496.9 313.5 454.8"/><g class="art__dots"><circle cx="64.7" cy="70.4" r="1.6"/><circle cx="72.9" cy="65.3" r="1.7"/><circle cx="84" cy="65.3" r="2.1"/><circle cx="92.2" cy="70.4" r="2.1"/><circle cx="74.4" cy="53.6" r="1.7"/><circle cx="78.7" cy="50" r="2.2"/><circle cx="84.8" cy="48" r="1.8"/><circle cx="91.5" cy="48" r="1.7"/><circle cx="97.6" cy="50" r="1.9"/><circle cx="101.8" cy="53.6" r="1.7"/><circle cx="102.4" cy="47.2" r="2.2"/><circle cx="108.1" cy="42.9" r="2"/><circle cx="116.1" cy="41.3" r="1.9"/><circle cx="124.2" cy="42.9" r="2"/><circle cx="129.8" cy="47.2" r="1.7"/><circle cx="124.6" cy="52" r="1.7"/><circle cx="130.3" cy="47.7" r="2.3"/><circle cx="138.4" cy="46.1" r="2"/><circle cx="146.4" cy="47.7" r="1.6"/><circle cx="152.1" cy="52" r="1.7"/><circle cx="153.9" cy="48" r="1.9"/><circle cx="159.6" cy="43.7" r="2.2"/><circle cx="167.6" cy="42.1" r="1.9"/><circle cx="175.7" cy="43.7" r="2.1"/><circle cx="181.4" cy="48" r="2.1"/><circle cx="169.9" cy="59.1" r="2.1"/><circle cx="174.2" cy="55.5" r="2"/><circle cx="180.3" cy="53.5" r="1.9"/><circle cx="187" cy="53.5" r="1.8"/><circle cx="193.1" cy="55.5" r="1.6"/><circle cx="197.4" cy="59.1" r="2.1"/><circle cx="186.6" cy="72" r="1.8"/><circle cx="194.8" cy="66.8" r="2.3"/><circle cx="205.9" cy="66.8" r="1.8"/><circle cx="214.1" cy="72" r="2.1"/><circle cx="176" cy="214.9" r="1.9"/><circle cx="179" cy="212.3" r="2.2"/><circle cx="183.4" cy="210.8" r="1.9"/><circle cx="188.2" cy="210.8" r="1.7"/><circle cx="192.5" cy="212.3" r="1.7"/><circle cx="195.6" cy="214.9" r="2.2"/><circle cx="185.6" cy="207.2" r="1.9"/><circle cx="188.7" cy="204.6" r="1.6"/><circle cx="193" cy="203.2" r="1.7"/><circle cx="197.8" cy="203.2" r="2.1"/><circle cx="202.2" cy="204.6" r="2.1"/><circle cx="205.2" cy="207.2" r="1.7"/><circle cx="195.8" cy="199.5" r="2.3"/><circle cx="201.6" cy="195.8" r="1.9"/><circle cx="209.5" cy="195.8" r="2.3"/><circle cx="215.4" cy="199.5" r="2.4"/><circle cx="211" cy="193.6" r="2.4"/><circle cx="214" cy="191" r="1.9"/><circle cx="218.4" cy="189.6" r="1.9"/><circle cx="223.2" cy="189.6" r="1.6"/><circle cx="227.5" cy="191" r="1.7"/><circle cx="230.6" cy="193.6" r="2.2"/><circle cx="228.3" cy="198.7" r="1.9"/><circle cx="232.3" cy="195.7" r="1.8"/><circle cx="238.1" cy="194.5" r="2"/><circle cx="243.8" cy="195.7" r="1.9"/><circle cx="247.9" cy="198.7" r="2.2"/><circle cx="239.7" cy="205.4" r="1.7"/><circle cx="243.8" cy="202.3" r="2"/><circle cx="249.5" cy="201.2" r="2.2"/><circle cx="255.3" cy="202.3" r="1.8"/><circle cx="259.3" cy="205.4" r="2"/><circle cx="252.2" cy="210.4" r="2"/><circle cx="255.3" cy="207.9" r="1.9"/><circle cx="259.6" cy="206.4" r="1.9"/><circle cx="264.4" cy="206.4" r="2.1"/><circle cx="268.8" cy="207.9" r="2.3"/><circle cx="271.8" cy="210.4" r="2"/><circle cx="257.1" cy="218.5" r="1.7"/><circle cx="263" cy="214.8" r="2"/><circle cx="270.9" cy="214.8" r="2.1"/><circle cx="276.7" cy="218.5" r="1.9"/></g><g class="art__bee" transform="translate(60 150)"><g class="bee"><ellipse cx="0" cy="0" rx="9" ry="6"/><path d="M-3 -5.6v11.2M2 -5.8v11.6M-9 0h-4"/><path class="bee__w" d="M-2 -5C-6 -16 4 -18 3 -6M2 -5C4 -14 13 -14 7 -4"/></g></g></svg>
+    </div>
+  </section>
+
+  <section class="section g2" id="natuur" aria-labelledby="natuur-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="natuur-h">Ruimte voor natuur in elk ontwerp. <span class="muted">Vier dingen waar we altijd naar kijken.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Trekt bijen, vlinders en vogels aan</h3>
+            <p>Gevarieerde beplanting die bloeit van voorjaar tot herfst, met schuil- en nestplekken voor vogels en egels.</p>
+            <div class="panel"><img class="frame__img" src="assets/img/photo-f112958315-960.jpg" srcset="assets/img/photo-f112958315-960.jpg 960w, assets/img/photo-f112958315.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een atalanta op een rode zonnehoed" loading="lazy" data-source="stand-in" data-subject="vlinder op zonnehoed" width="1280" height="864" decoding="async"></div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Houdt de bodem gezond en levend</h3>
+            <p>We onderzoeken de bodemsoort en waterdoorlatendheid, en ontwerpen zo dat het bodemleven de ruimte krijgt.</p>
+            <div class="panel"><img class="frame__img" src="assets/img/photo-f6611190-960.jpg" srcset="assets/img/photo-f6611190-960.jpg 960w, assets/img/photo-f6611190.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Twee handen in losse, donkere tuingrond" loading="lazy" data-source="stand-in" data-subject="handen in tuingrond" width="1280" height="960" decoding="async"></div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Vangt regenwater op in de tuin</h3>
+          <p>Minder verharding, waterdoorlatende materialen en een wadi. Zo kan je tuin tegen droogte én tegen hevige regen.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f57077810-960.jpg" srcset="assets/img/photo-f57077810-960.jpg 960w, assets/img/photo-f57077810.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een beplante wateropvang met grassen en stenen traptreden" loading="lazy" data-source="stand-in" data-subject="regentuin wateropvang" width="1280" height="853" decoding="async"></div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Kiest inheemse en gebiedseigen planten</h3>
+          <p>Planten die voedsel en leefruimte bieden aan insecten, met zaden en structuur die ook in de winter iets geven.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f141925252-960.jpg" srcset="assets/img/photo-f141925252-960.jpg 960w, assets/img/photo-f141925252.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een bloemenweide met kaasjeskruid, gele bloemen en grassen" loading="lazy" data-source="stand-in" data-subject="bloemenweide" width="1168" height="1280" decoding="async"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="werkwijze" style="--hm: 2" aria-labelledby="werkwijze-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="werkwijze-h">Werkwijze in 5 stappen</h2></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="s1" tabindex="0"><span class="rows__name">Kennismaken en verwonderen</span><p>We komen langs, beleven de tuin samen en bespreken je wensen, budget en onderhoud. Daarna volgt een vrijblijvende offerte.</p><span class="rows__value">Stap 1</span></li>
+          <li data-peek-to="s2" tabindex="0"><span class="rows__name">Observeren en analyseren</span><p>We meten de tuin in en kijken naar bodem, water, zon en schaduw, en de planten en dieren die er al zijn.</p><span class="rows__value">Stap 2</span></li>
+          <li data-peek-to="s3" tabindex="0"><span class="rows__name">Schetsontwerp</span><p>Een eerste indeling met terrassen, paden, borders en plekken voor dieren. Jouw feedback bepaalt de uitwerking.</p><span class="rows__value">Stap 3</span></li>
+          <li data-peek-to="s4" tabindex="0"><span class="rows__name">Definitief ontwerp</span><p>Het ontwerp op schaal, met maatvoering en natuurlijke materialen. Op wens met een 3D-visualisatie.</p><span class="rows__value">Stap 4</span></li>
+          <li data-peek-to="s5" tabindex="0"><span class="rows__name">Beplantingsplan en realisatie</span><p>Een plattegrond en plantenlijst, plus advies over natuurvriendelijk onderhoud. We stemmen af met de hovenier.</p><span class="rows__value">Stap 5</span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="s1" src="assets/img/photo-f194939390-960.jpg" srcset="assets/img/photo-f194939390-960.jpg 960w, assets/img/photo-f194939390.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een wilde border met knautia, wikke en grassen" data-source="stand-in" data-subject="wilde border" width="1280" height="960" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s2" src="assets/img/photo-f177572157-960.jpg" srcset="assets/img/photo-f177572157-960.jpg 960w, assets/img/photo-f177572157.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een bij op gele guldenroede" data-source="stand-in" data-subject="bij op guldenroede" hidden width="1280" height="853" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s3" src="assets/img/photo-f131781725-960.jpg" srcset="assets/img/photo-f131781725-960.jpg 960w, assets/img/photo-f131781725.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een getekende tuinplattegrond op papier" data-source="stand-in" data-subject="tuinplattegrond" hidden width="1280" height="884" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s4" src="assets/img/photo-f121333543-960.jpg" srcset="assets/img/photo-f121333543-960.jpg 960w, assets/img/photo-f121333543.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een brede border met vaste planten langs een tuinmuur" data-source="stand-in" data-subject="border langs muur" hidden width="1280" height="622" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s5" src="assets/img/photo-f112098985-960.jpg" srcset="assets/img/photo-f112098985-960.jpg 960w, assets/img/photo-f112098985.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Witte schermbloemen tussen hoog gras" data-source="stand-in" data-subject="schermbloemen" hidden width="1280" height="853" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tuinen" aria-labelledby="tuinen-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="tuinen-h">Inspiratie voor een natuurlijke tuin. <span class="muted">Borders, schuilplekken, water en de dieren die erbij horen.</span></h2></div>
+      <!-- stand-ins: replace with photographs of gardens Tuin van Nature designed -->
+      <div class="wall">
+        <img src="assets/img/photo-f174490601.jpg" srcset="assets/img/photo-f174490601-960.jpg 960w, assets/img/photo-f174490601.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een border met rode en roze vaste planten tussen siergrassen" loading="lazy" data-source="stand-in" data-subject="border met vaste planten" style="object-position: 62% 92%" width="1280" height="965" decoding="async">
+        <img src="assets/img/photo-f112841438.jpg" srcset="assets/img/photo-f112841438-960.jpg 960w, assets/img/photo-f112841438.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een insectenhotel en egelhuis van dakpannen en hout" loading="lazy" data-source="stand-in" data-subject="insectenhotel" width="1280" height="883" decoding="async">
+        <img src="assets/img/photo-f71591160.jpg" srcset="assets/img/photo-f71591160-960.jpg 960w, assets/img/photo-f71591160.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een tuinvijver met waterlelies tussen grassen en struiken" loading="lazy" data-source="stand-in" data-subject="tuinvijver" width="1280" height="854" decoding="async">
+        <img src="assets/img/photo-f20651567.jpg" srcset="assets/img/photo-f20651567-960.jpg 960w, assets/img/photo-f20651567.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een egel in het gras" loading="lazy" data-source="stand-in" data-subject="egel" style="object-position: 40% 50%" width="1280" height="960" decoding="async">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="over" aria-labelledby="over-h">
+    <div class="wrap">
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <h2 id="over-h">De ontwerper achter Tuin van Nature</h2>
+          <p class="t-lead">Ik ben [Naam], tuinontwerper met een voorliefde voor natuurlijke en landschappelijke tuinen.</p>
+          <p>[Een paar zinnen over je achtergrond, je opleiding en hoe je bij tuinontwerp bent gekomen.]</p>
+          <p>Elk ontwerp maak ik zelf, van het eerste gesprek in je tuin tot de plantenlijst. Zo weet je precies met wie je werkt.</p>
+        </div>
+        <!-- client slot: a portrait of the designer in a garden; the stand-in below shows wild carrot -->
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="assets/img/photo-f146096863-960.jpg" srcset="assets/img/photo-f146096863-960.jpg 960w, assets/img/photo-f146096863.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een witte schermbloem van wilde peen tussen het gras" loading="lazy" data-source="stand-in" data-subject="wilde peen" width="1280" height="960" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="vragen" aria-labelledby="vragen-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-4">
+          <h2 id="vragen-h">Veelgestelde vragen</h2>
+          <p class="muted">Staat je vraag er niet tussen? Bel, app of mail gerust.</p>
+          <p><a class="link" href="#contact">Neem contact op</a></p>
+          <svg class="art art--tuft" viewBox="0 0 240 210" aria-hidden="true" focusable="false"><path class="art__ln" d="M120 200Q112 117.5 130 50M130 50L103.6 42.8M103.6 42.8L98.1 40.8M103.6 42.8L99.8 39.4M103.6 42.8L102.2 38.6M103.6 42.8L104.9 38.6M103.6 42.8L107.3 39.4M103.6 42.8L109.1 40.8M130 50L113.4 41.3M113.4 41.3L108 39.4M113.4 41.3L110.2 37.6M113.4 41.3L113.4 37M113.4 41.3L116.7 37.6M113.4 41.3L118.9 39.4M130 50L119.5 37.9M119.5 37.9L114 35.9M119.5 37.9L117.3 33.9M119.5 37.9L121.7 33.9M119.5 37.9L125 35.9M130 50L125.7 32.3M125.7 32.3L120.2 30.3M125.7 32.3L123.5 28.2M125.7 32.3L127.9 28.2M125.7 32.3L131.2 30.3M130 50L134.7 36.2M134.7 36.2L129.2 34.2M134.7 36.2L131.4 32.5M134.7 36.2L134.7 31.9M134.7 36.2L137.9 32.5M134.7 36.2L140.1 34.2M130 50L142.9 35.2M142.9 35.2L137.4 33.2M142.9 35.2L139.1 31.8M142.9 35.2L141.5 31M142.9 35.2L144.2 31M142.9 35.2L146.7 31.8M142.9 35.2L148.4 33.2M130 50L150 39M150 39L144.6 37.1M150 39L146.3 35.6M150 39L148.7 34.8M150 39L151.4 34.8M150 39L153.8 35.6M150 39L155.5 37.1M130 50L150.3 45M150.3 45L144.9 43M150.3 45L146.6 41.6M150.3 45L149 40.8M150.3 45L151.7 40.8M150.3 45L154.1 41.6M150.3 45L155.8 43M118.8 155q-22 -8 -34 -30q18 4 34 30M76 200Q65 162.9 -4.1 138.2M77 200Q68.8 151.8 15 119.7M78 200Q72.5 162.3 40.5 137.2M79 200Q76.3 156.4 53.6 127.3M80 200Q80 159.1 90.7 131.8M81 200Q83.8 144 108 106.6M82 200Q87.5 139.2 134.9 98.7M83 200Q91.3 145.2 148.3 108.6M84 200Q95 162.2 160.6 137.1M166 200Q161 152.1 118.7 120.2M167.6 200Q164.6 172.9 117.1 154.8M169.2 200Q168.2 155 149.1 125M170.8 200Q171.8 163.1 190 138.5M172.4 200Q175.4 151.7 198.5 119.5M174 200Q179 157.3 226.5 128.8"/><g class="art__dots"><circle cx="98.1" cy="40.8" r="2.4"/><circle cx="99.8" cy="39.4" r="2.3"/><circle cx="102.2" cy="38.6" r="2.3"/><circle cx="104.9" cy="38.6" r="2.3"/><circle cx="107.3" cy="39.4" r="1.9"/><circle cx="109.1" cy="40.8" r="2.2"/><circle cx="108" cy="39.4" r="1.8"/><circle cx="110.2" cy="37.6" r="2.2"/><circle cx="113.4" cy="37" r="2"/><circle cx="116.7" cy="37.6" r="1.9"/><circle cx="118.9" cy="39.4" r="2.2"/><circle cx="114" cy="35.9" r="1.7"/><circle cx="117.3" cy="33.9" r="1.7"/><circle cx="121.7" cy="33.9" r="2.2"/><circle cx="125" cy="35.9" r="2.1"/><circle cx="120.2" cy="30.3" r="2.2"/><circle cx="123.5" cy="28.2" r="1.9"/><circle cx="127.9" cy="28.2" r="1.8"/><circle cx="131.2" cy="30.3" r="2.2"/><circle cx="129.2" cy="34.2" r="2.4"/><circle cx="131.4" cy="32.5" r="1.6"/><circle cx="134.7" cy="31.9" r="2.1"/><circle cx="137.9" cy="32.5" r="2.4"/><circle cx="140.1" cy="34.2" r="1.7"/><circle cx="137.4" cy="33.2" r="2.2"/><circle cx="139.1" cy="31.8" r="2.4"/><circle cx="141.5" cy="31" r="2.3"/><circle cx="144.2" cy="31" r="1.8"/><circle cx="146.7" cy="31.8" r="1.7"/><circle cx="148.4" cy="33.2" r="2.3"/><circle cx="144.6" cy="37.1" r="1.8"/><circle cx="146.3" cy="35.6" r="2.2"/><circle cx="148.7" cy="34.8" r="2.3"/><circle cx="151.4" cy="34.8" r="2.4"/><circle cx="153.8" cy="35.6" r="2.2"/><circle cx="155.5" cy="37.1" r="1.8"/><circle cx="144.9" cy="43" r="1.7"/><circle cx="146.6" cy="41.6" r="1.7"/><circle cx="149" cy="40.8" r="2"/><circle cx="151.7" cy="40.8" r="1.8"/><circle cx="154.1" cy="41.6" r="2.3"/><circle cx="155.8" cy="43" r="2.2"/></g></svg>
+        </div>
+        <div class="faq span-6 start-7">
+          <div class="faq__item"><h3>Wat kost een tuinontwerp?</h3><p>[Antwoord invullen]</p></div>
+          <div class="faq__item"><h3>Hoe lang duurt het ontwerptraject?</h3><p>[Antwoord invullen]</p></div>
+          <div class="faq__item"><h3>Leggen jullie de tuin ook aan?</h3><p>[Antwoord invullen]</p></div>
+          <div class="faq__item"><h3>Hoeveel onderhoud vraagt een natuurlijke tuin?</h3><p>[Antwoord invullen]</p></div>
+          <div class="faq__item"><h3>Kan ik alleen een beplantingsplan laten maken?</h3><p>[Antwoord invullen]</p></div>
+          <div class="faq__item"><h3>In welke regio werken jullie?</h3><p>[Antwoord invullen]</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Plan een kennismaking in je tuin</h2><p class="t-lead">We komen langs, kijken samen rond en bespreken je wensen. Daarna ontvang je een vrijblijvende offerte.</p></div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:info@tuinvannature.nl?subject=Kennismaking">Plan een kennismaking<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <a class="btn btn--secondary" href="https://wa.me/31612345678">App via WhatsApp</a>
+        </div>
+      </div>
+      <div class="close__media"><img src="assets/img/photo-f15964920-960.jpg" srcset="assets/img/photo-f15964920-500.jpg 500w, assets/img/photo-f15964920-960.jpg 960w, assets/img/photo-f15964920.jpg 1280w" sizes="100vw" alt="Een tuin met bloeiende borders rond een ronde vijver, omringd door bomen" loading="lazy" data-source="stand-in" data-subject="tuin met vijver en borders" width="1280" height="853" decoding="async"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4 footer__brand">
+          <img class="footer__logo" src="IMG_9863.jpg" alt="Tuin van Nature, tuinontwerpbureau: natuurlijke en landschappelijke tuinen" width="200" height="131" loading="lazy" data-source="client" data-subject="logo">
+        </div>
+        <div class="span-3 start-6 footer__col"><h3>Contact</h3>
+          <ul class="contact-list">
+            <li><a href="tel:+31612345678">06 12345678</a></li>
+            <li><a href="https://wa.me/31612345678">WhatsApp</a></li>
+            <li><a href="mailto:info@tuinvannature.nl">info@tuinvannature.nl</a></li>
+          </ul>
+        </div>
+        <div class="span-2 start-9 footer__col"><h3>Tuinen</h3><ul><li><a href="#visie">Visie</a></li><li><a href="#natuur">Natuur</a></li><li><a href="#tuinen">Inspiratie</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Werkwijze</h3><ul><li><a href="#werkwijze">Vijf stappen</a></li><li><a href="#over">Over</a></li><li><a href="#vragen">Vragen</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Tuin van Nature</span>
+        <div class="socials"></div>
+        <a class="credits" href="credits.html">Foto’s via Wikimedia Commons</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Snelle acties">
+  <a class="btn btn--primary" href="#contact">Plan een kennismaking</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>
