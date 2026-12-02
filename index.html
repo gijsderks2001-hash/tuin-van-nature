@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tuin van Nature: tuinontwerp voor natuurlijke tuinen</title>
-<meta name="description" content="Tuinontwerpbureau voor natuurlijke en landschappelijke tuinen met inheemse beplanting, een levende bodem en ruimte voor water en dieren.">
+<meta name="description" content="Tuinontwerpbureau voor natuurlijke en landschappelijke tuinen met inheemse beplanting, een levende bodem en ruimte voor water en dieren. Voor particulieren, bedrijven en instellingen, ook online.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tuin van Nature: tuinontwerp voor natuurlijke tuinen">
 <meta property="og:description" content="Natuurlijke tuinontwerpen in vijf stappen, van kennismaking tot beplantingsplan.">
@@ -82,6 +82,50 @@
   #visie .art--side { position: absolute; right: 0; bottom: 0; height: min(100%, 560px); width: auto; z-index: -1; }
   @media (max-width: 1023px) { #visie .art--side { height: 320px; opacity: .55; } }
 
+  /* voor wie: the label above the heading in the accent, as the statement's label */
+  .section-head .vw-label { font-size: var(--t-lead); font-weight: 500; color: var(--p-accent); }
+  #zakelijk .panel { --p-h: 340px; }
+  @media (max-width: 639px) { #zakelijk .panel { --p-h: 270px; } }
+  /* under 1280: the audience list full width in two columns (the photograph steps out), the three
+     cards in one row with a lower panel, so each section keeps to its screen */
+  @media (min-width: 640px) and (max-width: 1279px) {
+    #voor-wie .vw-list { grid-column: 1 / -1; }
+    #voor-wie .grid > .frame { display: none; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #voor-wie .grid.fill { display: flex; flex-direction: column; gap: var(--s-6); }
+    #voor-wie .grid.fill > .frame { display: block; flex: 1 1 0; --ratio: 0px; min-height: 200px; }
+    #zakelijk .grid > .card.span-4:has(> .panel) { grid-column: auto / span 4; }
+    #zakelijk .panel { --p-h: 380px; }
+  }
+  @media (min-width: 1024px) and (max-width: 1279px) { #zakelijk .panel { --p-h: 180px; } }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #voor-wie .vw-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); }
+    #voor-wie .vw-list > li:nth-child(2) { padding-top: 0; }
+  }
+
+  /* online, 1024-1279: as werkwijze, the text full width and the photograph under it, two screens */
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #online { --h: 2; }
+    #online .grid > * { grid-column: 1 / -1; }
+    #online .grid > .frame { --ratio: 0px; height: 560px; margin-top: var(--s-6); }
+  }
+
+  /* inspiration, second screen: heading and paragraph side by side, one wide photograph, three themes */
+  .tu-h { font-size: var(--t-card); font-weight: 500; color: var(--p-accent); }
+  .tu-more { gap: var(--s-6); }
+  .tu-photo.fill { flex: 1 1 0; min-height: 200px; }
+  .tu-themes h4 { margin-bottom: var(--s-2); }
+  #tuinen .wrap > .group > .grid.tu-themes { flex: none; }
+  @media (min-width: 1280px) { #online .frame--split { --ratio: 112%; } }
+  @media (min-width: 1024px) and (max-width: 1279px) { #tuinen .wall.fill { flex: none; height: 280px; } #tuinen .tu-photo.fill { min-height: 150px; } }
+  @media (max-width: 1023px) { .tu-themes { row-gap: var(--s-5); } }
+  /* online under 1024: the photograph takes what the screen leaves under the words */
+  @media (max-width: 1023px) {
+    #online .grid.fill { display: flex; flex-direction: column; gap: var(--s-6); }
+    #online .grid.fill > .frame { flex: 1 1 0; --ratio: 0px; min-height: 200px; }
+  }
+
   /* the four values: one panel height */
   #natuur .panel { --p-h: 300px; }
   @media (max-width: 639px) { #natuur .panel { --p-h: 168px; } }
@@ -92,6 +136,8 @@
   .wall > img:last-child { border-radius: 0 var(--r-lg) var(--r-lg) 0; }
   .wall > img { display: block; width: 100%; height: auto; aspect-ratio: 31 / 48; object-fit: cover; }
   @media (min-width: 640px) and (max-width: 1023px) { .wall > img { aspect-ratio: 1 / 1; } }
+  /* in the two-screen inspiration section the wall takes what its screen leaves under the heading */
+  @media (min-width: 1024px) { #tuinen .wall.fill { grid-template-rows: minmax(0, 1fr); } #tuinen .wall.fill > img { aspect-ratio: auto; height: 100%; } }
   @media (max-width: 639px) { .wall > img { aspect-ratio: 4 / 5; } }
   @media (max-width: 1023px) {
     .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -107,6 +153,16 @@
   }
   /* the smallest phones: the long step list and the about text grow past their screens instead of running into the next section */
   @media (max-width: 379px) { #werkwijze, #over { height: auto; min-height: calc(var(--hm, 1) * 100lvh); } #werkwijze .wrap > .fill, #over .wrap > .fill { flex: 1 0 auto; } #werkwijze .grid.fill > .frame--fill, #over .grid.fill > .frame--fill { flex: none; height: 240px; } }
+  /* phones: the list and the second inspiration screen grow their section instead of running into the next */
+  @media (max-width: 639px) {
+    #tuinen .tu-photo.fill { display: none; }
+    #tuinen .wall.fill { flex: none; }
+    #tuinen .wall > img { aspect-ratio: 1 / 1; }
+    #voor-wie .wrap > .fill, #online .wrap > .fill { flex: 1 0 auto; display: flex; flex-direction: column; gap: var(--s-6); }
+    #online .grid.fill > .frame { flex: 1 1 auto; --ratio: 0px; min-height: 280px; }
+    #voor-wie .grid.fill > .frame { flex: none; --ratio: 0px; height: 300px; }
+  }
+  }
 
   /* FAQ: a small tuft under the heading */
   #vragen .art--tuft { width: 200px; margin-top: var(--s-7); }
@@ -147,6 +203,11 @@
               <span class="t-card">Vijf stappen</span>
               <span class="t-small muted">Van kennismaking tot beplantingsplan</span>
             </a>
+            <a class="menu-card span-3" href="#online">
+              <div class="panel"><img class="frame__img" src="assets/img/photo-f149232648-500.jpg" alt="Een tuin achter een houten hek met kruiden, groenten en goudsbloemen" data-source="stand-in" data-subject="tuin met kruiden en groenten" width="500" height="376" loading="lazy" decoding="async"></div>
+              <span class="t-card">Online tuinontwerp</span>
+              <span class="t-small muted">Waar je ook woont</span>
+            </a>
             <a class="menu-card span-3" href="#tuinen">
               <div class="panel"><img class="frame__img" src="assets/img/photo-f71591160-500.jpg" alt="Een tuinvijver met waterlelies tussen grassen en struiken" data-source="stand-in" data-subject="tuinvijver" width="1280" height="854" loading="lazy" decoding="async"></div>
               <span class="t-card">Inspiratie</span>
@@ -155,6 +216,7 @@
           </div>
         </div>
       </div>
+      <div class="nav__item"><a class="nav__link" href="#voor-wie">Voor wie</a></div>
       <div class="nav__item"><a class="nav__link" href="#over">Over</a></div>
       <div class="nav__item"><a class="nav__link" href="#vragen">Vragen</a></div>
     </nav>
@@ -192,6 +254,53 @@
       <p class="t-label">Onze visie</p>
       <p class="mo-wh__text">Een tuin is meer dan een mooie buitenruimte. Het is een plek waar mens, plant en dier samenleven. Daarom zetten we de natuur niet naar onze hand, maar <strong>werken we met de natuur samen</strong>.</p>
       <svg class="art art--side" viewBox="0 0 320 570" aria-hidden="true" focusable="false"><path class="art__ln" d="M150 560Q138 301.5 140 90M140 90L78.4 75.3M78.4 75.3L64.7 70.4M78.4 75.3L72.9 65.3M78.4 75.3L84 65.3M78.4 75.3L92.2 70.4M140 90L88.1 58.5M88.1 58.5L74.4 53.6M88.1 58.5L78.7 50M88.1 58.5L84.8 48M88.1 58.5L91.5 48M88.1 58.5L97.6 50M88.1 58.5L101.8 53.6M140 90L116.1 52.1M116.1 52.1L102.4 47.2M116.1 52.1L108.1 42.9M116.1 52.1L116.1 41.3M116.1 52.1L124.2 42.9M116.1 52.1L129.8 47.2M140 90L138.4 56.9M138.4 56.9L124.6 52M138.4 56.9L130.3 47.7M138.4 56.9L138.4 46.1M138.4 56.9L146.4 47.7M138.4 56.9L152.1 52M140 90L167.6 52.9M167.6 52.9L153.9 48M167.6 52.9L159.6 43.7M167.6 52.9L167.6 42.1M167.6 52.9L175.7 43.7M167.6 52.9L181.4 48M140 90L183.6 64M183.6 64L169.9 59.1M183.6 64L174.2 55.5M183.6 64L180.3 53.5M183.6 64L187 53.5M183.6 64L193.1 55.5M183.6 64L197.4 59.1M140 90L200.4 76.8M200.4 76.8L186.6 72M200.4 76.8L194.8 66.8M200.4 76.8L205.9 66.8M200.4 76.8L214.1 72M145.2 419q-22 -8 -34 -30q18 4 34 30M190 560Q206.2 378.5 230 230M230 230L185.8 218.4M185.8 218.4L176 214.9M185.8 218.4L179 212.3M185.8 218.4L183.4 210.8M185.8 218.4L188.2 210.8M185.8 218.4L192.5 212.3M185.8 218.4L195.6 214.9M230 230L195.4 210.7M195.4 210.7L185.6 207.2M195.4 210.7L188.7 204.6M195.4 210.7L193 203.2M195.4 210.7L197.8 203.2M195.4 210.7L202.2 204.6M195.4 210.7L205.2 207.2M230 230L205.6 202.9M205.6 202.9L195.8 199.5M205.6 202.9L201.6 195.8M205.6 202.9L209.5 195.8M205.6 202.9L215.4 199.5M230 230L220.8 197.1M220.8 197.1L211 193.6M220.8 197.1L214 191M220.8 197.1L218.4 189.6M220.8 197.1L223.2 189.6M220.8 197.1L227.5 191M220.8 197.1L230.6 193.6M230 230L238.1 202.2M238.1 202.2L228.3 198.7M238.1 202.2L232.3 195.7M238.1 202.2L238.1 194.5M238.1 202.2L243.8 195.7M238.1 202.2L247.9 198.7M230 230L249.5 208.9M249.5 208.9L239.7 205.4M249.5 208.9L243.8 202.3M249.5 208.9L249.5 201.2M249.5 208.9L255.3 202.3M249.5 208.9L259.3 205.4M230 230L262 213.9M262 213.9L252.2 210.4M262 213.9L255.3 207.9M262 213.9L259.6 206.4M262 213.9L264.4 206.4M262 213.9L268.8 207.9M262 213.9L271.8 210.4M230 230L266.9 222M266.9 222L257.1 218.5M266.9 222L263 214.8M266.9 222L270.9 214.8M266.9 222L276.7 218.5M199.7 461q-22 -8 -34 -30q18 4 34 30M116 560Q102 462.9 2.8 398.2M116.9 560Q106 470 48.2 409.9M117.8 560Q110 453.7 70.6 382.9M118.7 560Q114 464.4 86.6 400.6M119.6 560Q118 467.1 110.2 405.2M120.4 560Q122 446.5 135.9 370.9M121.3 560Q126 469.9 150.5 409.8M122.2 560Q130 446.1 179 370.1M123.1 560Q134 487.7 218.4 439.5M124 560Q138 473.4 228.5 415.7M226 560Q218 472.7 157.7 414.5M227.3 560Q222 484.4 195.3 434M228.7 560Q226 485.5 216.9 435.8M230 560Q230 479.8 226.3 426.3M231.3 560Q234 495.4 243.6 452.4M232.7 560Q238 508.8 283.1 474.6M234 560Q242 496.9 313.5 454.8"/><g class="art__dots"><circle cx="64.7" cy="70.4" r="1.6"/><circle cx="72.9" cy="65.3" r="1.7"/><circle cx="84" cy="65.3" r="2.1"/><circle cx="92.2" cy="70.4" r="2.1"/><circle cx="74.4" cy="53.6" r="1.7"/><circle cx="78.7" cy="50" r="2.2"/><circle cx="84.8" cy="48" r="1.8"/><circle cx="91.5" cy="48" r="1.7"/><circle cx="97.6" cy="50" r="1.9"/><circle cx="101.8" cy="53.6" r="1.7"/><circle cx="102.4" cy="47.2" r="2.2"/><circle cx="108.1" cy="42.9" r="2"/><circle cx="116.1" cy="41.3" r="1.9"/><circle cx="124.2" cy="42.9" r="2"/><circle cx="129.8" cy="47.2" r="1.7"/><circle cx="124.6" cy="52" r="1.7"/><circle cx="130.3" cy="47.7" r="2.3"/><circle cx="138.4" cy="46.1" r="2"/><circle cx="146.4" cy="47.7" r="1.6"/><circle cx="152.1" cy="52" r="1.7"/><circle cx="153.9" cy="48" r="1.9"/><circle cx="159.6" cy="43.7" r="2.2"/><circle cx="167.6" cy="42.1" r="1.9"/><circle cx="175.7" cy="43.7" r="2.1"/><circle cx="181.4" cy="48" r="2.1"/><circle cx="169.9" cy="59.1" r="2.1"/><circle cx="174.2" cy="55.5" r="2"/><circle cx="180.3" cy="53.5" r="1.9"/><circle cx="187" cy="53.5" r="1.8"/><circle cx="193.1" cy="55.5" r="1.6"/><circle cx="197.4" cy="59.1" r="2.1"/><circle cx="186.6" cy="72" r="1.8"/><circle cx="194.8" cy="66.8" r="2.3"/><circle cx="205.9" cy="66.8" r="1.8"/><circle cx="214.1" cy="72" r="2.1"/><circle cx="176" cy="214.9" r="1.9"/><circle cx="179" cy="212.3" r="2.2"/><circle cx="183.4" cy="210.8" r="1.9"/><circle cx="188.2" cy="210.8" r="1.7"/><circle cx="192.5" cy="212.3" r="1.7"/><circle cx="195.6" cy="214.9" r="2.2"/><circle cx="185.6" cy="207.2" r="1.9"/><circle cx="188.7" cy="204.6" r="1.6"/><circle cx="193" cy="203.2" r="1.7"/><circle cx="197.8" cy="203.2" r="2.1"/><circle cx="202.2" cy="204.6" r="2.1"/><circle cx="205.2" cy="207.2" r="1.7"/><circle cx="195.8" cy="199.5" r="2.3"/><circle cx="201.6" cy="195.8" r="1.9"/><circle cx="209.5" cy="195.8" r="2.3"/><circle cx="215.4" cy="199.5" r="2.4"/><circle cx="211" cy="193.6" r="2.4"/><circle cx="214" cy="191" r="1.9"/><circle cx="218.4" cy="189.6" r="1.9"/><circle cx="223.2" cy="189.6" r="1.6"/><circle cx="227.5" cy="191" r="1.7"/><circle cx="230.6" cy="193.6" r="2.2"/><circle cx="228.3" cy="198.7" r="1.9"/><circle cx="232.3" cy="195.7" r="1.8"/><circle cx="238.1" cy="194.5" r="2"/><circle cx="243.8" cy="195.7" r="1.9"/><circle cx="247.9" cy="198.7" r="2.2"/><circle cx="239.7" cy="205.4" r="1.7"/><circle cx="243.8" cy="202.3" r="2"/><circle cx="249.5" cy="201.2" r="2.2"/><circle cx="255.3" cy="202.3" r="1.8"/><circle cx="259.3" cy="205.4" r="2"/><circle cx="252.2" cy="210.4" r="2"/><circle cx="255.3" cy="207.9" r="1.9"/><circle cx="259.6" cy="206.4" r="1.9"/><circle cx="264.4" cy="206.4" r="2.1"/><circle cx="268.8" cy="207.9" r="2.3"/><circle cx="271.8" cy="210.4" r="2"/><circle cx="257.1" cy="218.5" r="1.7"/><circle cx="263" cy="214.8" r="2"/><circle cx="270.9" cy="214.8" r="2.1"/><circle cx="276.7" cy="218.5" r="1.9"/></g><g class="art__bee" transform="translate(60 150)"><g class="bee"><ellipse cx="0" cy="0" rx="9" ry="6"/><path d="M-3 -5.6v11.2M2 -5.8v11.6M-9 0h-4"/><path class="bee__w" d="M-2 -5C-6 -16 4 -18 3 -6M2 -5C4 -14 13 -14 7 -4"/></g></g></svg>
+    </div>
+  </section>
+
+  <section class="section" id="voor-wie" style="--hm: 2" aria-labelledby="voor-wie-h">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="t-label vw-label">Voor wie we ontwerpen</p>
+        <h2 id="voor-wie-h">Tuinen voor particulieren</h2>
+      </div>
+      <div class="grid grid--top fill">
+        <ul class="rows span-6 vw-list">
+          <li><span class="rows__name">Rustzoekers</span><p>Organische vormen, ruisende siergrassen en weelderige borders. Een groene oase die in elk seizoen mooi is en direct rust geeft.</p></li>
+          <li><span class="rows__name">Gezinnen met kinderen</span><p>Een tuin om te ontdekken, met hoogteverschillen, stapstenen, eetbare vruchten en een ondiepe wadi die uitnodigt om buiten te spelen.</p></li>
+          <li><span class="rows__name">Drukbezette tuinbezitters</span><p>Sterke, inheemse planten die passen bij je grondsoort. Zo vraagt je tuin minder water, geen kunstmest en nauwelijks snoeiwerk.</p></li>
+          <li><span class="rows__name">Natuur- en dierenliefhebbers</span><p>Vlinders, bijen, zingende vogels en scharrelende egels. Je tuin wordt een waardevolle schakel voor de natuur in de buurt.</p></li>
+          <li><span class="rows__name">Bewoners van nieuwbouwwijken</span><p>We maken van een kale nieuwbouwtuin een koele, groene plek waar regenwater moeiteloos de bodem in zakt.</p></li>
+        </ul>
+        <!-- stand-in: replace with a photograph of a private garden Tuin van Nature designed -->
+        <div class="frame frame--photo frame--split span-6 start-7">
+          <img class="frame__img" src="assets/img/photo-f130157397-960.jpg" srcset="assets/img/photo-f130157397-500.jpg 500w, assets/img/photo-f130157397-960.jpg 960w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een weelderige border met bieslook, kruiden en vaste planten" loading="lazy" data-source="stand-in" data-subject="kruidenborder" width="960" height="540" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="zakelijk" style="--hm: 2" aria-labelledby="zakelijk-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="zakelijk-h">Groen voor bedrijven en instellingen. <span class="muted">Goed voor mens, milieu én portemonnee.</span></h2>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-4">
+          <h3>Bedrijven en kantoren</h3>
+          <p>Een groene werkomgeving geeft je pand een duurzame uitstraling, verlaagt hittestress en biedt medewerkers een plek om op te laden.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f79912411-960.jpg" srcset="assets/img/photo-f79912411-500.jpg 500w, assets/img/photo-f79912411-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 50vw" alt="Mensen op een bank rond een boom tussen grassen en vaste planten" loading="lazy" data-source="stand-in" data-subject="groen bedrijfsterrein" width="960" height="640" decoding="async"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Scholen en kinderopvang</h3>
+          <p>Van versteend plein naar groene ontdekplek, waar kinderen de natuur spelenderwijs leren kennen, meer bewegen en creatief zijn.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f109502891-960.jpg" srcset="assets/img/photo-f109502891-500.jpg 500w, assets/img/photo-f109502891-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 50vw" alt="Een natuurspeelplaats met zandheuvels, boomstammen en water" loading="lazy" data-source="stand-in" data-subject="natuurspeelplaats" width="960" height="720" decoding="async"></div>
+        </article>
+        <article class="card card--row card--open span-4">
+          <h3>Zorginstellingen</h3>
+          <p>Veilige, toegankelijke belevingstuinen met geurende kruiden en rustige hoekjes, voor het welzijn en herstel van bewoners en cliënten.</p>
+          <div class="panel"><img class="frame__img" src="assets/img/photo-f46811400-960.jpg" srcset="assets/img/photo-f46811400-500.jpg 500w, assets/img/photo-f46811400-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 50vw" alt="Een houten bank en boomstronken tussen vaste planten in een belevingstuin" loading="lazy" data-source="stand-in" data-subject="belevingstuin" width="960" height="640" decoding="async"></div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -251,15 +360,57 @@
     </div>
   </section>
 
-  <section class="section" id="tuinen" aria-labelledby="tuinen-h">
+  <section class="section" id="online" style="--hm: 2" aria-labelledby="online-h">
     <div class="wrap">
-      <div class="section-head"><h2 id="tuinen-h">Inspiratie voor een natuurlijke tuin. <span class="muted">Borders, schuilplekken, water en de dieren die erbij horen.</span></h2></div>
+      <div class="grid grid--top fill">
+        <div class="span-5 stack-5">
+          <h2 id="online-h">Online tuinontwerp, waar je ook woont</h2>
+          <p class="t-lead">We willen zoveel mogelijk natuurrijke tuinen maken, door heel Nederland. Daarom ontwerpen we ook online, zonder reis- en locatiekosten.</p>
+          <ul class="rows">
+            <li><span class="rows__name">Vul het wensenformulier in</span><p>Je vertelt welke sfeer je zoekt, hoe je de tuin gebruikt en hoeveel onderhoud je wilt.</p><span class="rows__value">Stap 1</span></li>
+            <li><span class="rows__name">Stuur foto's van je tuin</span><p>Een aantal duidelijke foto's, zodat we zien hoe je tuin er nu bij ligt.</p><span class="rows__value">Stap 2</span></li>
+            <li><span class="rows__name">Voeg je plattegrond toe</span><p>Een plattegrond die je zelf hebt gemaakt, met de maten van je tuin.</p><span class="rows__value">Stap 3</span></li>
+          </ul>
+          <p>Woon je in ons werkgebied? Ook dan kun je voor de online werkwijze kiezen en bespaar je op de kosten.</p>
+          <div class="btn-row"><a class="btn btn--primary" href="mailto:info@tuinvannature.nl?subject=Online%20tuinontwerp&amp;body=Online%20tuinontwerp%3A%20mijn%20wensen%0A%0ANaam%3A%0AWoonplaats%3A%0AAfmetingen%20van%20de%20tuin%20%28ongeveer%29%3A%0ALigging%20%28waar%20staat%20de%20zon%2C%20waar%20is%20schaduw%29%3A%0AWelke%20sfeer%20spreekt%20je%20aan%3F%0AHoe%20wil%20je%20de%20tuin%20gebruiken%3F%0AWat%20mag%20absoluut%20niet%20ontbreken%3F%0AHoeveel%20onderhoud%20wil%20je%20eraan%20hebben%3F%0ABudget%20%28indicatie%29%3A%0A%0AVoeg%20als%20bijlage%20toe%3A%20een%20aantal%20duidelijke%20foto%27s%20van%20je%20tuin%20en%20je%20eigen%20plattegrond%20met%20maten.">Vraag een online ontwerp aan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+        </div>
+        <!-- stand-in: replace with a photograph of a garden designed online -->
+        <div class="frame frame--photo frame--split span-6 start-7">
+          <img class="frame__img" src="assets/img/photo-f149232648-960.jpg" srcset="assets/img/photo-f149232648-500.jpg 500w, assets/img/photo-f149232648-960.jpg 960w" sizes="(max-width: 639px) 200vw, 60vw" alt="Een tuin achter een houten hek met kruiden, groenten en goudsbloemen" loading="lazy" data-source="stand-in" data-subject="tuin met kruiden en groenten" width="960" height="720" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2" id="tuinen" aria-labelledby="tuinen-h">
+    <div class="wrap">
+      <div class="group">
+      <div class="section-head">
+        <h2 id="tuinen-h">Inspiratie voor een natuurlijke tuin. <span class="muted">Een tuin die leeft, groeit en blijft verrassen.</span></h2>
+        <p>Bloemen die dansen in de wind, vlinders, vogels die schuilen in het groen en het geluid van kabbelend water. En ondertussen pluk je een appel, verse bessen of geurige kruiden voor in de keuken.</p>
+      </div>
       <!-- stand-ins: replace with photographs of gardens Tuin van Nature designed -->
-      <div class="wall">
+      <div class="wall fill">
         <img src="assets/img/photo-f174490601.jpg" srcset="assets/img/photo-f174490601-960.jpg 960w, assets/img/photo-f174490601.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een border met rode en roze vaste planten tussen siergrassen" loading="lazy" data-source="stand-in" data-subject="border met vaste planten" style="object-position: 62% 92%" width="1280" height="965" decoding="async">
         <img src="assets/img/photo-f112841438.jpg" srcset="assets/img/photo-f112841438-960.jpg 960w, assets/img/photo-f112841438.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een insectenhotel en egelhuis van dakpannen en hout" loading="lazy" data-source="stand-in" data-subject="insectenhotel" width="1280" height="883" decoding="async">
         <img src="assets/img/photo-f71591160.jpg" srcset="assets/img/photo-f71591160-960.jpg 960w, assets/img/photo-f71591160.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een tuinvijver met waterlelies tussen grassen en struiken" loading="lazy" data-source="stand-in" data-subject="tuinvijver" width="1280" height="854" decoding="async">
         <img src="assets/img/photo-f20651567.jpg" srcset="assets/img/photo-f20651567-960.jpg 960w, assets/img/photo-f20651567.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een egel in het gras" loading="lazy" data-source="stand-in" data-subject="egel" style="object-position: 40% 50%" width="1280" height="960" decoding="async">
+      </div>
+      </div>
+      <div class="group tu-more">
+        <div class="grid grid--top">
+          <h3 class="span-5 tu-h">Genieten van de natuur, gewoon in je eigen tuin</h3>
+          <p class="span-6 start-7 t-lead">Een natuurlijke tuin staat nooit stil. Planten groeien, vruchten rijpen en dieren vinden hun weg. Of je nu kiest voor een landelijke tuin, een groene oase of ruimte voor eigen oogst: samen geven we jouw tuin een eigen, natuurlijk karakter.</p>
+        </div>
+        <!-- stand-in: replace with a photograph of fruit or a kitchen garden Tuin van Nature designed -->
+        <div class="frame frame--photo tu-photo fill">
+          <img class="frame__img" src="assets/img/photo-f119282823.jpg" srcset="assets/img/photo-f119282823-960.jpg 960w, assets/img/photo-f119282823.jpg 1280w" sizes="100vw" alt="Rijpende rode bessen aan een struik" loading="lazy" data-source="stand-in" data-subject="rode bessen" width="1280" height="960" decoding="async" style="object-position: 50% 62%">
+        </div>
+        <div class="grid tu-themes">
+          <div class="span-4"><h4>Ruimte voor dieren</h4><p>Met de juiste beplanting, een beschut hoekje, een stapelmuurtje of een takkenril komt er vanzelf meer leven in de tuin.</p></div>
+          <div class="span-4"><h4>Eetbare planten</h4><p>Een appel- of perenboom, bessenstruiken, verse groenten en kruiden maken de tuin aantrekkelijk én veelzijdig.</p></div>
+          <div class="span-4"><h4>Water</h4><p>Een kleine vijver, een natuurlijke waterpartij of een drinkplek trekt dieren aan en brengt sfeer in de tuin.</p></div>
+        </div>
       </div>
     </div>
   </section>
@@ -327,8 +478,8 @@
             <li><a href="mailto:info@tuinvannature.nl">info@tuinvannature.nl</a></li>
           </ul>
         </div>
-        <div class="span-2 start-9 footer__col"><h3>Tuinen</h3><ul><li><a href="#visie">Visie</a></li><li><a href="#natuur">Natuur</a></li><li><a href="#tuinen">Inspiratie</a></li></ul></div>
-        <div class="span-2 start-11 footer__col"><h3>Werkwijze</h3><ul><li><a href="#werkwijze">Vijf stappen</a></li><li><a href="#over">Over</a></li><li><a href="#vragen">Vragen</a></li></ul></div>
+        <div class="span-2 start-9 footer__col"><h3>Tuinen</h3><ul><li><a href="#visie">Visie</a></li><li><a href="#voor-wie">Voor wie</a></li><li><a href="#zakelijk">Zakelijk</a></li><li><a href="#natuur">Natuur</a></li><li><a href="#tuinen">Inspiratie</a></li></ul></div>
+        <div class="span-2 start-11 footer__col"><h3>Werkwijze</h3><ul><li><a href="#werkwijze">Vijf stappen</a></li><li><a href="#online">Online ontwerp</a></li><li><a href="#over">Over</a></li><li><a href="#vragen">Vragen</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Tuin van Nature</span>
