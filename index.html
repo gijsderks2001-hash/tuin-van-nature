@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="assets/icons/icon.css">
 <style>
 :root {
-  --p-bg: #f7f5ee; --p-surface: #ecebdf; --p-ink: #23291c; --p-muted: #5d6452;
+  --p-bg: #f7f5ee; --p-surface: #ebefdf; --p-ink: #23291c; --p-muted: #5d6452;
   --p-accent: #4c6a2a; --p-accent-ink: #f7f5ee; --p-action: #4c6a2a; --p-action-ink: #f7f5ee;
   --p-inv-bg: #23291c; --p-inv-surface: #2f3528; --p-inv-ink: #f7f5ee; --p-inv-muted: #9fa197;
   --p-inv-accent: #f7f5ee; --p-inv-accent-ink: #23291c; --p-inv-action: #f7f5ee; --p-inv-action-ink: #23291c;
@@ -106,6 +106,8 @@
 
 
   /* inspiration, second screen: heading and paragraph side by side, one wide photograph, three themes */
+  /* alternating grounds: every other section on a soft green */
+  main > .section.ground-surface { isolation: isolate; }
   /* tarieven: two package cards over a faded line drawing */
   #tarieven { position: relative; isolation: isolate; overflow: hidden; }
   #tarieven .art--pricing { position: absolute; z-index: -1; right: max(var(--s-6), calc((100% - 1280px) / 2)); top: calc(var(--nav-h, 72px) + 8px); width: min(440px, 38%); height: auto; opacity: .55; pointer-events: none; }
@@ -280,7 +282,7 @@
     </div></div>
   </section>
 
-  <section class="section statement" id="visie" data-moment="word-highlight" aria-label="Visie">
+  <section class="section statement ground-surface" id="visie" data-moment="word-highlight" aria-label="Visie">
     <div class="wrap">
       <p class="t-label">Onze visie</p>
       <p class="mo-wh__text">Een tuin is meer dan een mooie buitenruimte. Het is een plek waar mens, plant en dier samenleven. Daarom zetten we de natuur niet naar onze hand, maar <strong>werken we met de natuur samen</strong>.</p>
@@ -310,7 +312,7 @@
     </div>
   </section>
 
-  <section class="section" id="zakelijk" style="--hm: 2" aria-labelledby="zakelijk-h">
+  <section class="section ground-surface" id="zakelijk" style="--hm: 2" aria-labelledby="zakelijk-h">
     <div class="wrap">
       <div class="section-head">
         <h2 id="zakelijk-h">Groen voor bedrijven en instellingen. <span class="muted">Goed voor mens, milieu én portemonnee.</span></h2>
@@ -369,7 +371,7 @@
     </div>
   </section>
 
-  <section class="section" id="werkwijze" style="--hm: 2" aria-labelledby="werkwijze-h">
+  <section class="section ground-surface" id="werkwijze" style="--hm: 2" aria-labelledby="werkwijze-h">
     <div class="wrap">
       <div class="section-head"><h2 id="werkwijze-h">Werkwijze in 5 stappen</h2></div>
       <div class="grid grid--top fill" data-peek>
@@ -413,7 +415,7 @@
     </div>
   </section>
 
-  <section class="section" id="tarieven" style="--hm: 2" aria-labelledby="tarieven-h">
+  <section class="section ground-surface" id="tarieven" style="--hm: 2" aria-labelledby="tarieven-h">
     <svg class="art art--pricing" viewBox="0 0 520 270" aria-hidden="true" focusable="false"><path class="art__ln" d="M170 260Q163.6 144.5 188 50M188 50L155.1 42.3M155.1 42.3L146 39.1M155.1 42.3L148.9 36.7M155.1 42.3L152.8 35.4M155.1 42.3L157.3 35.4M155.1 42.3L161.3 36.7M155.1 42.3L164.1 39.1M188 50L160.7 34.7M160.7 34.7L151.7 31.5M160.7 34.7L155.4 28.7M160.7 34.7L160.7 27.6M160.7 34.7L166 28.7M160.7 34.7L169.7 31.5M188 50L167.2 25.9M167.2 25.9L158.1 22.7M167.2 25.9L161.9 19.9M167.2 25.9L167.2 18.9M167.2 25.9L172.5 19.9M167.2 25.9L176.2 22.7M188 50L179.5 23.4M179.5 23.4L170.5 20.2M179.5 23.4L173.3 17.8M179.5 23.4L177.3 16.5M179.5 23.4L181.7 16.5M179.5 23.4L185.7 17.8M179.5 23.4L188.5 20.2M188 50L196.2 25.9M196.2 25.9L187.1 22.7M196.2 25.9L190 20.3M196.2 25.9L194 19M196.2 25.9L198.4 19M196.2 25.9L202.4 20.3M196.2 25.9L205.2 22.7M188 50L213.4 23.5M213.4 23.5L204.4 20.3M213.4 23.5L207.2 17.9M213.4 23.5L211.2 16.6M213.4 23.5L215.6 16.6M213.4 23.5L219.6 17.9M213.4 23.5L222.4 20.3M188 50L225.2 31.3M225.2 31.3L216.2 28.1M225.2 31.3L219.9 25.2M225.2 31.3L225.2 24.2M225.2 31.3L230.5 25.2M225.2 31.3L234.2 28.1M188 50L227.9 40.6M227.9 40.6L218.9 37.4M227.9 40.6L221.7 35M227.9 40.6L225.7 33.7M227.9 40.6L230.1 33.7M227.9 40.6L234.1 35M227.9 40.6L236.9 37.4M170.2 197q-22 -8 -34 -30q18 4 34 30M250 260Q250.5 172 280 100M280 100L246.7 92.7M246.7 92.7L240 90.3M246.7 92.7L244 87.8M246.7 92.7L249.4 87.8M246.7 92.7L253.4 90.3M280 100L257.9 87.4M257.9 87.4L251.2 85M257.9 87.4L255.2 82.5M257.9 87.4L260.6 82.5M257.9 87.4L264.6 85M280 100L266.9 78.3M266.9 78.3L260.2 76M266.9 78.3L262.3 74.2M266.9 78.3L265.2 73.2M266.9 78.3L268.5 73.2M266.9 78.3L271.4 74.2M266.9 78.3L273.5 76M280 100L280.1 82.3M280.1 82.3L273.4 79.9M280.1 82.3L275.5 78.2M280.1 82.3L278.4 77.2M280.1 82.3L281.7 77.2M280.1 82.3L284.7 78.2M280.1 82.3L286.7 79.9M280 100L293.1 79.7M293.1 79.7L286.5 77.3M293.1 79.7L289.2 75.2M293.1 79.7L293.1 74.4M293.1 79.7L297 75.2M293.1 79.7L299.8 77.3M280 100L306.2 84.8M306.2 84.8L299.6 82.4M306.2 84.8L303.6 79.9M306.2 84.8L308.9 79.9M306.2 84.8L312.9 82.4M280 100L303.5 93.5M303.5 93.5L296.9 91.2M303.5 93.5L300.9 88.6M303.5 93.5L306.2 88.6M303.5 93.5L310.2 91.2M253.8 212q-22 -8 -34 -30q18 4 34 30M110 260Q107.6 188.5 84 130M84 130L57.6 123.5M57.6 123.5L52.1 121.6M57.6 123.5L55.4 119.5M57.6 123.5L59.8 119.5M57.6 123.5L63.1 121.6M84 130L62.8 119.5M62.8 119.5L57.4 117.5M62.8 119.5L59.6 115.8M62.8 119.5L62.8 115.2M62.8 119.5L66.1 115.8M62.8 119.5L68.3 117.5M84 130L70 116.5M70 116.5L64.5 114.6M70 116.5L66.8 112.8M70 116.5L70 112.2M70 116.5L73.2 112.8M70 116.5L75.5 114.6M84 130L77.1 116.4M77.1 116.4L71.6 114.5M77.1 116.4L73.8 112.8M77.1 116.4L77.1 112.1M77.1 116.4L80.3 112.8M77.1 116.4L82.5 114.5M84 130L84.4 115.5M84.4 115.5L78.9 113.6M84.4 115.5L82.2 111.5M84.4 115.5L86.6 111.5M84.4 115.5L89.9 113.6M84 130L91.5 115.1M91.5 115.1L86 113.2M91.5 115.1L88.3 111.4M91.5 115.1L91.5 110.8M91.5 115.1L94.7 111.4M91.5 115.1L97 113.2M84 130L99.2 114.9M99.2 114.9L93.7 113M99.2 114.9L96 111.2M99.2 114.9L99.2 110.6M99.2 114.9L102.4 111.2M99.2 114.9L104.7 113M84 130L101.4 121M101.4 121L95.9 119M101.4 121L98.2 117.3M101.4 121L101.4 116.7M101.4 121L104.6 117.3M101.4 121L106.9 119M84 130L109.1 123.9M109.1 123.9L103.6 122M109.1 123.9L105.3 120.5M109.1 123.9L107.7 119.7M109.1 123.9L110.4 119.7M109.1 123.9L112.9 120.5M109.1 123.9L114.6 122M106.2 221q-22 -8 -34 -30q18 4 34 30M56 260Q45 194.3 -18.1 150.5M57 260Q48.8 207.3 -17 172.2M58 260Q52.5 196.7 9.9 154.5M59 260Q56.3 208 42.5 173.4M60 260Q60 219.4 66.6 192.4M61 260Q63.8 191.3 95.9 145.5M62 260Q67.5 212.8 107.6 181.4M63 260Q71.3 216.9 137.9 188.2M64 260Q75 206.8 150.2 171.3M316 260Q299 217.3 181.5 188.8M316.8 260Q303.2 197.6 234 156M317.6 260Q307.4 192.2 256.3 147M318.4 260Q311.6 193.8 267 149.7M319.2 260Q315.8 200.7 307.2 161.2M320 260Q320 194.9 300.5 151.5M320.8 260Q324.2 191 348.5 145M321.6 260Q328.4 198 361.7 156.6M322.4 260Q332.6 207 373.8 171.6M323.2 260Q336.8 204.1 421.2 166.8M324 260Q341 215.2 436.8 185.3M426 260Q418 234.5 348.4 217.4M427.3 260Q422 228.4 400.3 207.4M428.7 260Q426 229.6 415.7 209.3M430 260Q430 227 424.6 204.9M431.3 260Q434 216.7 454.5 187.9M432.7 260Q438 225.4 476.4 202.4M434 260Q442 234.7 493.1 217.9"/><g class="art__dots"><circle cx="146" cy="39.1" r="1.9"/><circle cx="148.9" cy="36.7" r="2"/><circle cx="152.8" cy="35.4" r="2"/><circle cx="157.3" cy="35.4" r="2"/><circle cx="161.3" cy="36.7" r="1.8"/><circle cx="164.1" cy="39.1" r="1.8"/><circle cx="151.7" cy="31.5" r="2.1"/><circle cx="155.4" cy="28.7" r="2.3"/><circle cx="160.7" cy="27.6" r="1.9"/><circle cx="166" cy="28.7" r="1.7"/><circle cx="169.7" cy="31.5" r="1.8"/><circle cx="158.1" cy="22.7" r="2"/><circle cx="161.9" cy="19.9" r="1.8"/><circle cx="167.2" cy="18.9" r="1.8"/><circle cx="172.5" cy="19.9" r="2.2"/><circle cx="176.2" cy="22.7" r="1.6"/><circle cx="170.5" cy="20.2" r="1.6"/><circle cx="173.3" cy="17.8" r="1.9"/><circle cx="177.3" cy="16.5" r="2.3"/><circle cx="181.7" cy="16.5" r="2"/><circle cx="185.7" cy="17.8" r="1.7"/><circle cx="188.5" cy="20.2" r="2.1"/><circle cx="187.1" cy="22.7" r="1.6"/><circle cx="190" cy="20.3" r="2.2"/><circle cx="194" cy="19" r="2.2"/><circle cx="198.4" cy="19" r="2.4"/><circle cx="202.4" cy="20.3" r="1.8"/><circle cx="205.2" cy="22.7" r="1.7"/><circle cx="204.4" cy="20.3" r="2.4"/><circle cx="207.2" cy="17.9" r="2.2"/><circle cx="211.2" cy="16.6" r="1.9"/><circle cx="215.6" cy="16.6" r="1.8"/><circle cx="219.6" cy="17.9" r="2.1"/><circle cx="222.4" cy="20.3" r="1.6"/><circle cx="216.2" cy="28.1" r="2.3"/><circle cx="219.9" cy="25.2" r="1.6"/><circle cx="225.2" cy="24.2" r="2.1"/><circle cx="230.5" cy="25.2" r="2.4"/><circle cx="234.2" cy="28.1" r="2"/><circle cx="218.9" cy="37.4" r="1.9"/><circle cx="221.7" cy="35" r="2.3"/><circle cx="225.7" cy="33.7" r="2.4"/><circle cx="230.1" cy="33.7" r="1.9"/><circle cx="234.1" cy="35" r="2.2"/><circle cx="236.9" cy="37.4" r="2"/><circle cx="240" cy="90.3" r="1.9"/><circle cx="244" cy="87.8" r="2"/><circle cx="249.4" cy="87.8" r="1.9"/><circle cx="253.4" cy="90.3" r="2"/><circle cx="251.2" cy="85" r="2.1"/><circle cx="255.2" cy="82.5" r="2"/><circle cx="260.6" cy="82.5" r="2.3"/><circle cx="264.6" cy="85" r="1.7"/><circle cx="260.2" cy="76" r="2.1"/><circle cx="262.3" cy="74.2" r="1.9"/><circle cx="265.2" cy="73.2" r="2.3"/><circle cx="268.5" cy="73.2" r="2.1"/><circle cx="271.4" cy="74.2" r="2"/><circle cx="273.5" cy="76" r="1.8"/><circle cx="273.4" cy="79.9" r="2.1"/><circle cx="275.5" cy="78.2" r="2.3"/><circle cx="278.4" cy="77.2" r="1.7"/><circle cx="281.7" cy="77.2" r="1.7"/><circle cx="284.7" cy="78.2" r="2.4"/><circle cx="286.7" cy="79.9" r="2.2"/><circle cx="286.5" cy="77.3" r="2.3"/><circle cx="289.2" cy="75.2" r="2"/><circle cx="293.1" cy="74.4" r="2"/><circle cx="297" cy="75.2" r="1.8"/><circle cx="299.8" cy="77.3" r="1.7"/><circle cx="299.6" cy="82.4" r="2.2"/><circle cx="303.6" cy="79.9" r="1.9"/><circle cx="308.9" cy="79.9" r="2.3"/><circle cx="312.9" cy="82.4" r="1.9"/><circle cx="296.9" cy="91.2" r="2"/><circle cx="300.9" cy="88.6" r="1.8"/><circle cx="306.2" cy="88.6" r="2.2"/><circle cx="310.2" cy="91.2" r="1.9"/><circle cx="52.1" cy="121.6" r="2.1"/><circle cx="55.4" cy="119.5" r="2"/><circle cx="59.8" cy="119.5" r="1.8"/><circle cx="63.1" cy="121.6" r="1.8"/><circle cx="57.4" cy="117.5" r="1.8"/><circle cx="59.6" cy="115.8" r="2"/><circle cx="62.8" cy="115.2" r="2"/><circle cx="66.1" cy="115.8" r="1.7"/><circle cx="68.3" cy="117.5" r="2.1"/><circle cx="64.5" cy="114.6" r="1.8"/><circle cx="66.8" cy="112.8" r="2.2"/><circle cx="70" cy="112.2" r="1.9"/><circle cx="73.2" cy="112.8" r="1.7"/><circle cx="75.5" cy="114.6" r="2.1"/><circle cx="71.6" cy="114.5" r="2.3"/><circle cx="73.8" cy="112.8" r="1.9"/><circle cx="77.1" cy="112.1" r="1.7"/><circle cx="80.3" cy="112.8" r="2.3"/><circle cx="82.5" cy="114.5" r="2.3"/><circle cx="78.9" cy="113.6" r="1.8"/><circle cx="82.2" cy="111.5" r="1.8"/><circle cx="86.6" cy="111.5" r="2.3"/><circle cx="89.9" cy="113.6" r="2.2"/><circle cx="86" cy="113.2" r="2"/><circle cx="88.3" cy="111.4" r="2.2"/><circle cx="91.5" cy="110.8" r="1.6"/><circle cx="94.7" cy="111.4" r="2.2"/><circle cx="97" cy="113.2" r="2.2"/><circle cx="93.7" cy="113" r="2.1"/><circle cx="96" cy="111.2" r="1.6"/><circle cx="99.2" cy="110.6" r="2.3"/><circle cx="102.4" cy="111.2" r="2.4"/><circle cx="104.7" cy="113" r="2.3"/><circle cx="95.9" cy="119" r="2"/><circle cx="98.2" cy="117.3" r="2.4"/><circle cx="101.4" cy="116.7" r="2.2"/><circle cx="104.6" cy="117.3" r="2"/><circle cx="106.9" cy="119" r="1.7"/><circle cx="103.6" cy="122" r="1.9"/><circle cx="105.3" cy="120.5" r="1.7"/><circle cx="107.7" cy="119.7" r="2"/><circle cx="110.4" cy="119.7" r="2.4"/><circle cx="112.9" cy="120.5" r="2.3"/><circle cx="114.6" cy="122" r="1.7"/></g><path class="art__trail" d="M300 120c30 -40 70 -10 90 -40s40 -40 70 -30"/><g class="art__bf" transform="translate(467 44) rotate(18)"><g class="bf"><g class="bf__wing bf__wing--l"><path d="M0 0C-7.5 -17.5 -25 -20 -22.5 -6.25C-21.25 2.5 -10 2.5 0 0ZM0 0C-6.25 5 -16.25 13.75 -10 16.25C-5 17.5 -1.25 8.75 0 0Z"/></g><g class="bf__wing bf__wing--r"><path d="M0 0C7.5 -17.5 25 -20 22.5 -6.25C21.25 2.5 10 2.5 0 0ZM0 0C6.25 5 16.25 13.75 10 16.25C5 17.5 1.25 8.75 0 0Z"/></g><path d="M0 -3.75L0 10M0 -3.75Q-3.75 -11.25 -6.25 -12.5M0 -3.75Q3.75 -11.25 6.25 -12.5"/></g></g></svg>
     <div class="wrap">
       <div class="section-head">
@@ -504,7 +506,7 @@
     </div>
   </section>
 
-  <section class="section" id="over" style="--hm: 2" aria-labelledby="over-h">
+  <section class="section ground-surface" id="over" style="--hm: 2" aria-labelledby="over-h">
     <div class="wrap">
       <div class="grid grid--top fill">
         <div class="span-8 ov-text">
