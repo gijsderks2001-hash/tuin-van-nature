@@ -104,12 +104,6 @@
     #voor-wie .vw-list > li:nth-child(2) { padding-top: 0; }
   }
 
-  /* online, 1024-1279: as werkwijze, the text full width and the photograph under it, two screens */
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    #online { --h: 2; }
-    #online .grid > * { grid-column: 1 / -1; }
-    #online .grid > .frame { --ratio: 0px; height: 560px; margin-top: var(--s-6); }
-  }
 
   /* inspiration, second screen: heading and paragraph side by side, one wide photograph, three themes */
   .ov-text { display: flex; flex-direction: column; gap: var(--s-4); }
@@ -122,7 +116,6 @@
   .tu-photo.fill { flex: 1 1 0; min-height: 200px; }
   .tu-themes h4 { margin-bottom: var(--s-2); }
   #tuinen .wrap > .group > .grid.tu-themes { flex: none; }
-  @media (min-width: 1280px) { #online .frame--split { --ratio: 112%; } }
   @media (min-width: 1024px) and (max-width: 1279px) { #tuinen .wall.fill { flex: none; height: 280px; } #tuinen .tu-photo.fill { min-height: 150px; } }
   @media (max-width: 1023px) { .tu-themes { row-gap: var(--s-5); } }
   /* online under 1024: the photograph takes what the screen leaves under the words */
@@ -371,16 +364,11 @@
         <div class="span-5 stack-5">
           <h2 id="online-h">Online tuinontwerp, waar je ook woont</h2>
           <p class="t-lead">We willen zoveel mogelijk natuurrijke tuinen maken, door heel Nederland. Daarom ontwerpen we ook online, zonder reis- en locatiekosten.</p>
-          <ul class="rows">
-            <li><span class="rows__name">Vul het wensenformulier in</span><p>Je vertelt welke sfeer je zoekt, hoe je de tuin gebruikt en hoeveel onderhoud je wilt.</p><span class="rows__value">Stap 1</span></li>
-            <li><span class="rows__name">Stuur foto's van je tuin</span><p>Een aantal duidelijke foto's, zodat we zien hoe je tuin er nu bij ligt.</p><span class="rows__value">Stap 2</span></li>
-            <li><span class="rows__name">Voeg je plattegrond toe</span><p>Een plattegrond die je zelf hebt gemaakt, met de maten van je tuin.</p><span class="rows__value">Stap 3</span></li>
-          </ul>
           <p>Woon je in ons werkgebied? Ook dan kun je voor de online werkwijze kiezen en bespaar je op de kosten.</p>
           <div class="btn-row"><a class="btn btn--primary" href="mailto:info@tuinvannature.nl?subject=Online%20tuinontwerp&amp;body=Online%20tuinontwerp%3A%20mijn%20wensen%0A%0ANaam%3A%0AWoonplaats%3A%0AAfmetingen%20van%20de%20tuin%20%28ongeveer%29%3A%0ALigging%20%28waar%20staat%20de%20zon%2C%20waar%20is%20schaduw%29%3A%0AWelke%20sfeer%20spreekt%20je%20aan%3F%0AHoe%20wil%20je%20de%20tuin%20gebruiken%3F%0AWat%20mag%20absoluut%20niet%20ontbreken%3F%0AHoeveel%20onderhoud%20wil%20je%20eraan%20hebben%3F%0ABudget%20%28indicatie%29%3A%0A%0AVoeg%20als%20bijlage%20toe%3A%20een%20aantal%20duidelijke%20foto%27s%20van%20je%20tuin%20en%20je%20eigen%20plattegrond%20met%20maten.">Vraag een online ontwerp aan<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
         <!-- stand-in: replace with a photograph of a garden designed online -->
-        <div class="frame frame--photo frame--split span-6 start-7">
+        <div class="frame frame--photo frame--fill span-6 start-7">
           <img class="frame__img" src="assets/img/photo-f149232648-960.jpg" srcset="assets/img/photo-f149232648-500.jpg 500w, assets/img/photo-f149232648-960.jpg 960w" sizes="(max-width: 639px) 200vw, 60vw" alt="Een tuin achter een houten hek met kruiden, groenten en goudsbloemen" loading="lazy" data-source="stand-in" data-subject="tuin met kruiden en groenten" width="960" height="720" decoding="async">
         </div>
       </div>
