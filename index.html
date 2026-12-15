@@ -123,6 +123,11 @@
   /* phone: every section as tall as its content, no screen-filling gaps */
   @media (max-width: 639px) {
     main > .section:not(.hero) { min-height: 0 !important; }
+    /* the action bar's room is not in every section's padding: env(safe-area-inset-bottom) changes each time
+       Safari's toolbar slides (at every change of scroll direction), and the whole page shifted with it.
+       One fixed band at the page's end keeps the footer clear of the bar instead. */
+    html:root:has(> body > nav.actionbar) { --bar: 0px; }
+    body:has(> nav.actionbar) { padding-bottom: 100px; }
     main > .section:not(.hero) > .wrap > .fill, main > .section:not(.hero) > .wrap > .group > .fill { flex: none !important; }
     #visie .art--side { position: static; display: block; height: 170px; width: auto; margin: var(--s-5) 0 0 auto; opacity: .6; }
     .tel-link { white-space: nowrap; }
