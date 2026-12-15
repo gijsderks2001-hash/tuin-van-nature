@@ -106,6 +106,13 @@
 
 
   /* inspiration, second screen: heading and paragraph side by side, one wide photograph, three themes */
+  /* phone: every section as tall as its content, no screen-filling gaps */
+  @media (max-width: 639px) {
+    main > .section:not(.hero) { min-height: 0 !important; }
+    main > .section:not(.hero) > .wrap > .fill, main > .section:not(.hero) > .wrap > .group > .fill { flex: none !important; }
+    #visie .art--side { position: static; display: block; height: 170px; width: auto; margin: var(--s-5) 0 0 auto; opacity: .6; }
+    .tel-link { white-space: nowrap; }
+  }
   /* alternating grounds: every other section on a soft green */
   main > .section.ground-surface { isolation: isolate; }
   /* tarieven: two package cards over a faded line drawing */
@@ -149,8 +156,14 @@
   }
 
   /* the four values: one panel height */
-  #natuur .panel { --p-h: 300px; }
-  @media (max-width: 639px) { #natuur .panel { --p-h: 168px; } }
+  #natuur .nat-grid { align-items: stretch; }
+  #natuur .nat-grid > .card { display: flex; flex-direction: column; }
+  @media (min-width: 640px) { #natuur .nat-grid { grid-template-rows: auto minmax(0, 1fr); } #natuur .nat-grid > .card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; } }
+  @media (min-width: 640px) and (max-width: 1023px) { #natuur .nat-grid { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr); } }
+  #natuur .nat-grid > .card > .panel { --p-h: auto; flex: 1 1 0; min-height: 160px; height: auto; }
+  #natuur .nat-grid > .card > .panel > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 640px) and (max-width: 1023px) { #natuur .nat-grid > .card.span-3 { grid-column: auto / span 6; } #natuur .nat-grid > .card > .panel { min-height: 240px; } }
+  @media (max-width: 639px) { #natuur .nat-grid > .card > .panel { flex: none; height: 200px; } }
 
   /* inspiration: four portrait photographs, line to line */
   .wall { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; }
@@ -337,34 +350,26 @@
     </div>
   </section>
 
-  <section class="section g2" id="natuur" aria-labelledby="natuur-h">
+  <section class="section" id="natuur" aria-labelledby="natuur-h">
     <div class="wrap">
-      <div class="group">
         <div class="section-head">
           <h2 id="natuur-h">Ruimte voor natuur in elk ontwerp. <span class="muted">Vier dingen waar we altijd naar kijken.</span></h2>
         </div>
-        <div class="grid">
-          <article class="card card--row card--open span-6">
-            <h3>Trekt bijen, vlinders en vogels aan</h3>
-            <p>Gevarieerde beplanting die bloeit van voorjaar tot herfst, met schuil- en nestplekken voor vogels en egels.</p>
+      <div class="grid fill nat-grid">
+        <article class="card card--row card--open span-3">
+          <div class="nat-text"><h3 class="card__title">Trekt bijen, vlinders en vogels aan</h3><p class="card__text">Gevarieerde beplanting die bloeit van voorjaar tot herfst, met schuil- en nestplekken voor vogels en egels.</p></div>
             <div class="panel"><img class="frame__img" src="assets/img/photo-f112958315-960.jpg" srcset="assets/img/photo-f112958315-960.jpg 960w, assets/img/photo-f112958315.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een atalanta op een rode zonnehoed" loading="lazy" data-source="stand-in" data-subject="vlinder op zonnehoed" width="1280" height="864" decoding="async"></div>
           </article>
-          <article class="card card--row card--open span-6">
-            <h3>Houdt de bodem gezond en levend</h3>
-            <p>We onderzoeken de bodemsoort en waterdoorlatendheid, en ontwerpen zo dat het bodemleven de ruimte krijgt.</p>
+        <article class="card card--row card--open span-3">
+          <div class="nat-text"><h3 class="card__title">Houdt de bodem gezond en levend</h3><p class="card__text">We onderzoeken de bodemsoort en waterdoorlatendheid, en ontwerpen zo dat het bodemleven de ruimte krijgt.</p></div>
             <div class="panel"><img class="frame__img" src="assets/img/photo-f6611190-960.jpg" srcset="assets/img/photo-f6611190-960.jpg 960w, assets/img/photo-f6611190.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Twee handen in losse, donkere tuingrond" loading="lazy" data-source="stand-in" data-subject="handen in tuingrond" width="1280" height="960" decoding="async"></div>
           </article>
-        </div>
-      </div>
-      <div class="grid">
-        <article class="card card--row card--open span-6">
-          <h3>Vangt regenwater op in de tuin</h3>
-          <p>Minder verharding, waterdoorlatende materialen en een wadi. Zo kan je tuin tegen droogte én tegen hevige regen.</p>
+        <article class="card card--row card--open span-3">
+          <div class="nat-text"><h3 class="card__title">Vangt regenwater op in de tuin</h3><p class="card__text">Minder verharding, waterdoorlatende materialen en een wadi. Zo kan je tuin tegen droogte én tegen hevige regen.</p></div>
           <div class="panel"><img class="frame__img" src="assets/img/photo-f57077810-960.jpg" srcset="assets/img/photo-f57077810-960.jpg 960w, assets/img/photo-f57077810.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een beplante wateropvang met grassen en stenen traptreden" loading="lazy" data-source="stand-in" data-subject="regentuin wateropvang" width="1280" height="853" decoding="async"></div>
         </article>
-        <article class="card card--row card--open span-6">
-          <h3>Kiest inheemse en gebiedseigen planten</h3>
-          <p>Planten die voedsel en leefruimte bieden aan insecten, met zaden en structuur die ook in de winter iets geven.</p>
+        <article class="card card--row card--open span-3">
+          <div class="nat-text"><h3 class="card__title">Kiest inheemse en gebiedseigen planten</h3><p class="card__text">Planten die voedsel en leefruimte bieden aan insecten, met zaden en structuur die ook in de winter iets geven.</p></div>
           <div class="panel"><img class="frame__img" src="assets/img/photo-f141925252-960.jpg" srcset="assets/img/photo-f141925252-960.jpg 960w, assets/img/photo-f141925252.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een bloemenweide met kaasjeskruid, gele bloemen en grassen" loading="lazy" data-source="stand-in" data-subject="bloemenweide" width="1168" height="1280" decoding="async"></div>
         </article>
       </div>
