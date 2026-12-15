@@ -112,6 +112,13 @@
   }
 
   /* inspiration, second screen: heading and paragraph side by side, one wide photograph, three themes */
+  .ov-h { font-size: var(--t-card); font-weight: 500; color: var(--p-accent); }
+  .ov-text { display: flex; flex-direction: column; gap: var(--s-4); align-self: stretch; }
+  .ov-close { margin-top: auto; display: flex; flex-direction: column; gap: var(--s-5); border-top: 1px solid rgba(0,0,0,.12); padding-top: var(--s-6); }
+  .ov-quote { font-family: var(--font-display); font-size: var(--t-h3); line-height: 1.25; max-width: 28ch; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #over .group:first-child .span-5 { grid-column: 1 / span 6; } #over .group:first-child .frame--fill { grid-column: 8 / -1; } #over .ov-photo { grid-column: 1 / span 4; } #over .ov-text { grid-column: 5 / -1; } #over .ov-close { padding-top: var(--s-5); gap: var(--s-4); } }
+  @media (max-width: 1023px) { #over .ov-close { margin-top: var(--s-6); } }
+  @media (max-width: 639px) { #over .ov-more .grid.fill > .ov-photo { display: none; } #over .ov-close { margin-top: var(--s-5); padding-top: var(--s-5); gap: var(--s-4); } #over .ov-more { gap: var(--s-5); } }
   .tu-h { font-size: var(--t-card); font-weight: 500; color: var(--p-accent); }
   .tu-more { gap: var(--s-6); }
   .tu-photo.fill { flex: 1 1 0; min-height: 200px; }
@@ -152,7 +159,7 @@
     #werkwijze [data-peek] > .frame { height: 440px; margin-top: var(--s-6); }
   }
   /* the smallest phones: the long step list and the about text grow past their screens instead of running into the next section */
-  @media (max-width: 379px) { #werkwijze, #over { height: auto; min-height: calc(var(--hm, 1) * 100lvh); } #werkwijze .wrap > .fill, #over .wrap > .fill { flex: 1 0 auto; } #werkwijze .grid.fill > .frame--fill, #over .grid.fill > .frame--fill { flex: none; height: 240px; } }
+  @media (max-width: 379px) { #werkwijze { height: auto; min-height: calc(var(--hm, 1) * 100lvh); } #werkwijze .wrap > .fill { flex: 1 0 auto; } #werkwijze .grid.fill > .frame--fill { flex: none; height: 240px; } }
   /* phones: the list and the second inspiration screen grow their section instead of running into the next */
   @media (max-width: 639px) {
     #tuinen .tu-photo.fill { display: none; }
@@ -415,19 +422,39 @@
     </div>
   </section>
 
-  <section class="section" id="over" aria-labelledby="over-h">
+  <section class="section g2" id="over" aria-labelledby="over-h">
     <div class="wrap">
+      <div class="group">
       <div class="grid grid--top fill">
         <div class="span-5 stack-5">
           <h2 id="over-h">De ontwerper achter Tuin van Nature</h2>
-          <p class="t-lead">Ik ben [Naam], tuinontwerper met een voorliefde voor natuurlijke en landschappelijke tuinen.</p>
-          <p>[Een paar zinnen over je achtergrond, je opleiding en hoe je bij tuinontwerp bent gekomen.]</p>
-          <p>Elk ontwerp maak ik zelf, van het eerste gesprek in je tuin tot de plantenlijst. Zo weet je precies met wie je werkt.</p>
+          <p class="t-lead">Ik ben Twan Derks, tuinontwerper en het gezicht achter Tuin van Nature.</p>
+          <p>Met een passie voor groen en oog voor de natuur ontwerp ik natuurlijke en landelijke tuinen waarin beplanting de hoofdrol speelt. Tuinen die niet alleen mooi zijn om naar te kijken, maar ook echt leven.</p>
+          <p>Mijn liefde voor het groen begon tijdens mijn hoveniersopleiding aan de Rijks Middelbare Tuinbouwschool in Nijmegen. Inmiddels werk ik al meer dan 25 jaar als hovenier en boomverzorger. In die jaren heb ik talloze tuinen ontworpen, aangelegd en onderhouden. Ik heb ze zien groeien, veranderen en tot leven zien komen.</p>
         </div>
         <!-- client slot: a portrait of the designer in a garden; the stand-in below shows wild carrot -->
         <div class="frame frame--photo frame--fill span-6 start-7">
           <img class="frame__img" src="assets/img/photo-f146096863-960.jpg" srcset="assets/img/photo-f146096863-960.jpg 960w, assets/img/photo-f146096863.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een witte schermbloem van wilde peen tussen het gras" loading="lazy" data-source="stand-in" data-subject="wilde peen" width="1280" height="960" decoding="async">
         </div>
+      </div>
+      </div>
+      <div class="group ov-more">
+      <div class="grid grid--top fill">
+        <!-- stand-in: replace with a photograph of Twan at work in a tree, or a tree he looks after -->
+        <div class="frame frame--photo frame--fill span-5 ov-photo">
+          <img class="frame__img" src="assets/img/photo-f38097292-960.jpg" srcset="assets/img/photo-f38097292-500.jpg 500w, assets/img/photo-f38097292-960.jpg 840w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 40vw" alt="Een oude beuk met een brede kroon van jong groen blad" loading="lazy" data-source="stand-in" data-subject="beuk" width="840" height="1120" decoding="async">
+        </div>
+        <div class="span-6 start-7 ov-text">
+          <h3 class="ov-h">Wat de boomverzorging me leerde over de natuur</h3>
+          <p>Vooral mijn werk in de boomverzorging heeft mijn blik op de natuur verdiept. Het heeft me laten zien hoe belangrijk groen is voor ons leefklimaat en het ecosysteem. Een boom, een struik of een bloem is zoveel meer dan alleen iets moois om naar te kijken. Alles heeft zijn eigen plek en draagt bij aan een levende omgeving.</p>
+          <p>Die kennis en ervaring neem ik mee in ieder tuinontwerp. Ik geloof in tuinen met karakter, waarin natuurlijke elementen en het omliggende landschap samenkomen. Geen standaard tuin, maar een plek die past bij jou én bij de natuur.</p>
+          <p>Met Tuin van Nature komt alles samen: mijn jarenlange ervaring in het groen, mijn persoonlijke ontwerpvisie en vooral mijn liefde voor natuurlijke tuinen.</p>
+          <div class="ov-close">
+            <p class="ov-quote">Samen creëren we een tuin die groeit, leeft en elk seizoen iets moois te bieden heeft.</p>
+            <div class="btn-row"><a class="btn btn--primary" href="#contact">Plan een kennismaking<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+          </div>
+        </div>
+      </div>
       </div>
     </div>
   </section>
