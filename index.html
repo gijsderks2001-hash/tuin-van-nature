@@ -106,6 +106,20 @@
 
 
   /* inspiration, second screen: heading and paragraph side by side, one wide photograph, three themes */
+  /* every width: a section with no photograph that fills the screen is as tall as its content, so a short
+     section (vragen, tarieven, zakelijk, the close) never leaves an empty band under its last row */
+  main > .section:not(.hero):not(:has(.fill)), footer.closing { height: auto !important; min-height: 0 !important; }
+  main > .section:not(.hero):not(:has(.fill)) > .wrap, footer.closing > .wrap { height: auto !important; }
+  /* tablet: content-height sections too, photographs at a set height instead of stretching to the screen */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    main > .section:not(.hero) { height: auto !important; min-height: 0 !important; }
+    main > .section:not(.hero) > .wrap { height: auto !important; flex: none !important; }
+    main > .section:not(.hero) .fill { flex: none !important; }
+    main > .section:not(.hero) .frame { flex: none !important; height: clamp(320px, 52vw, 480px) !important; min-height: 0 !important; }
+    main > .section.g2 > .wrap { display: flex !important; flex-direction: column; row-gap: var(--s-8) !important; }
+  }
+  /* two-screen sections: the space between their two parts no larger than between two sections' rows */
+  @media (min-width: 1024px) { main > .section.g2 > .wrap { row-gap: var(--s-8); } }
   /* phone: every section as tall as its content, no screen-filling gaps */
   @media (max-width: 639px) {
     main > .section:not(.hero) { min-height: 0 !important; }
@@ -120,7 +134,7 @@
   #tarieven .art--pricing { position: absolute; z-index: -1; right: max(var(--s-6), calc((100% - 1280px) / 2)); top: calc(var(--nav-h, 72px) + 8px); width: min(440px, 38%); height: auto; opacity: .55; pointer-events: none; }
   #tarieven .art--pricing .bf__wing { animation: none; }
   .pr-grid { align-items: stretch; }
-  .pr-card { display: flex; flex-direction: column; padding: var(--s-5) var(--s-6); border: 1.5px solid color-mix(in oklab, var(--p-accent) 45%, transparent); border-radius: var(--r-lg); background: color-mix(in oklab, var(--p-bg) 88%, transparent); backdrop-filter: blur(2px); transition: transform .25s ease, border-color .25s ease; }
+  .pr-card { display: flex; flex-direction: column; padding: var(--s-5) var(--s-6); border: 1.5px solid color-mix(in oklab, var(--p-accent) 45%, transparent); border-radius: var(--r-lg); background: color-mix(in oklab, var(--p-bg) 88%, transparent); transition: transform .25s ease, border-color .25s ease; }
   .pr-card:hover { transform: translateY(-2px); border-color: var(--p-accent); }
   .pr-name { font-size: var(--t-h3); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
   .pr-sub { color: var(--p-muted); margin-top: 2px; }
@@ -388,11 +402,11 @@
           <li data-peek-to="s5" tabindex="0"><span class="rows__name">Beplantingsplan en realisatie</span><p>Een plattegrond en plantenlijst, plus advies over natuurvriendelijk onderhoud. We stemmen af met de hovenier.</p><span class="rows__value">Stap 5</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="s1" src="assets/img/photo-f194939390-960.jpg" srcset="assets/img/photo-f194939390-960.jpg 960w, assets/img/photo-f194939390.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een wilde border met knautia, wikke en grassen" data-source="stand-in" data-subject="wilde border" width="1280" height="960" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s2" src="assets/img/photo-f177572157-960.jpg" srcset="assets/img/photo-f177572157-960.jpg 960w, assets/img/photo-f177572157.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een bij op gele guldenroede" data-source="stand-in" data-subject="bij op guldenroede" hidden width="1280" height="853" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s3" src="assets/img/photo-f131781725-960.jpg" srcset="assets/img/photo-f131781725-960.jpg 960w, assets/img/photo-f131781725.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een getekende tuinplattegrond op papier" data-source="stand-in" data-subject="tuinplattegrond" hidden width="1280" height="884" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s4" src="assets/img/photo-f121333543-960.jpg" srcset="assets/img/photo-f121333543-960.jpg 960w, assets/img/photo-f121333543.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Een brede border met vaste planten langs een tuinmuur" data-source="stand-in" data-subject="border langs muur" hidden width="1280" height="622" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s5" src="assets/img/photo-f112098985-960.jpg" srcset="assets/img/photo-f112098985-960.jpg 960w, assets/img/photo-f112098985.jpg 1280w" sizes="(max-width: 639px) 170vw, 60vw" alt="Witte schermbloemen tussen hoog gras" data-source="stand-in" data-subject="schermbloemen" hidden width="1280" height="853" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s1" src="assets/img/photo-f194939390-960.jpg" srcset="assets/img/photo-f194939390-960.jpg 960w, assets/img/photo-f194939390.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een wilde border met knautia, wikke en grassen" data-source="stand-in" data-subject="wilde border" width="1280" height="960" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s2" src="assets/img/photo-f177572157-960.jpg" srcset="assets/img/photo-f177572157-960.jpg 960w, assets/img/photo-f177572157.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een bij op gele guldenroede" data-source="stand-in" data-subject="bij op guldenroede" hidden width="1280" height="853" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s3" src="assets/img/photo-f131781725-960.jpg" srcset="assets/img/photo-f131781725-960.jpg 960w, assets/img/photo-f131781725.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een getekende tuinplattegrond op papier" data-source="stand-in" data-subject="tuinplattegrond" hidden width="1280" height="884" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s4" src="assets/img/photo-f121333543-960.jpg" srcset="assets/img/photo-f121333543-960.jpg 960w, assets/img/photo-f121333543.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een brede border met vaste planten langs een tuinmuur" data-source="stand-in" data-subject="border langs muur" hidden width="1280" height="622" loading="lazy" decoding="async">
+          <img class="frame__img" data-peek-for="s5" src="assets/img/photo-f112098985-960.jpg" srcset="assets/img/photo-f112098985-960.jpg 960w, assets/img/photo-f112098985.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Witte schermbloemen tussen hoog gras" data-source="stand-in" data-subject="schermbloemen" hidden width="1280" height="853" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -414,7 +428,7 @@
         </div>
         <!-- stand-in: replace with a photograph of a garden designed online -->
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" src="assets/img/photo-f149232648-960.jpg" srcset="assets/img/photo-f149232648-500.jpg 500w, assets/img/photo-f149232648-960.jpg 960w" sizes="(max-width: 639px) 200vw, 60vw" alt="Een tuin achter een houten hek met kruiden, groenten en goudsbloemen" loading="lazy" data-source="stand-in" data-subject="tuin met kruiden en groenten" width="960" height="720" decoding="async">
+          <img class="frame__img" src="assets/img/photo-f149232648-960.jpg" srcset="assets/img/photo-f149232648-500.jpg 500w, assets/img/photo-f149232648-960.jpg 960w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een tuin achter een houten hek met kruiden, groenten en goudsbloemen" loading="lazy" data-source="stand-in" data-subject="tuin met kruiden en groenten" width="960" height="720" decoding="async">
         </div>
       </div>
     </div>

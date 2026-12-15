@@ -371,7 +371,8 @@ function actionbar() {
     update();
   }).observe(lead);
   // a twin under the bar's own strip is hidden by it, so it counts once it is above the strip
-  if (twins.length) {
+  // (switched off on this site: the bar sliding in and out at every section's button made phone scrolling stutter)
+  if (false && twins.length) {
     const io = new IntersectionObserver(es => {
       for (const e of es) { if (e.isIntersecting) onScreen.add(e.target); else onScreen.delete(e.target); }
       update();
