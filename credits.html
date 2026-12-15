@@ -97,6 +97,12 @@
   /* footer: the client's own logo file; multiply drops its white ground onto the page ground */
   .footer__logo { width: 260px; height: auto; mix-blend-mode: multiply; }
   .contact-list { display: grid; gap: var(--s-2); }
+  .wa-ic { display: inline-block; width: 20px; height: 20px; vertical-align: middle; flex: none; }
+  .btn .wa-ic { margin-right: 8px; }
+  .phone-line { display: flex; align-items: center; gap: 12px; }
+  .wa-link { display: inline-flex; align-items: center; }
+  .wa-link .wa-ic { width: 28px; height: 28px; transition: transform .2s ease; }
+  .wa-link:hover .wa-ic { transform: translateY(-2px); }
 </style>
 </head>
 <body>
@@ -183,7 +189,7 @@
         <div><h2 id="close-h">Plan een kennismaking in je tuin</h2><p class="t-lead">We komen langs, kijken samen rond en bespreken je wensen. Daarna ontvang je een vrijblijvende offerte.</p></div>
         <div class="btn-row">
           <a class="btn btn--primary" href="mailto:info@tuinvannature.nl?subject=Kennismaking">Plan een kennismaking<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="https://wa.me/31612345678">App via WhatsApp</a>
+          <a class="btn btn--secondary" href="https://wa.me/31651828929"><img class="wa-ic" src="assets/icons/whatsapp.svg" alt="" width="20" height="20">App via WhatsApp</a>
         </div>
       </div>
       <div class="close__media"><img src="assets/img/photo-f15964920-960.jpg" srcset="assets/img/photo-f15964920-500.jpg 500w, assets/img/photo-f15964920-960.jpg 960w, assets/img/photo-f15964920.jpg 1280w" sizes="100vw" alt="Een tuin met bloeiende borders rond een ronde vijver, omringd door bomen" loading="lazy" data-source="stand-in" data-subject="tuin met vijver en borders"></div>
@@ -195,8 +201,7 @@
         </div>
         <div class="span-3 start-6 footer__col"><h3>Contact</h3>
           <ul class="contact-list">
-            <li><a href="tel:+31612345678">06 12345678</a></li>
-            <li><a href="https://wa.me/31612345678">WhatsApp</a></li>
+            <li class="phone-line"><a href="tel:+31651828929">06 51828929</a><a class="wa-link" href="https://wa.me/31651828929" aria-label="WhatsApp" title="WhatsApp"><img class="wa-ic" src="assets/icons/whatsapp.svg" alt="" width="24" height="24"></a></li>
             <li><a href="mailto:info@tuinvannature.nl">info@tuinvannature.nl</a></li>
           </ul>
         </div>
