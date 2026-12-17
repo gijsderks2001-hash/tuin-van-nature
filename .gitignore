@@ -35,6 +35,7 @@
 /assets/moments/word-highlight/*
 !/assets/moments/word-highlight/moment.js
 !/assets/moments/word-highlight/moment.css
+!/assets/art/
 !/assets/img/
 /assets/img/*
 !/assets/img/photo-*.jpg

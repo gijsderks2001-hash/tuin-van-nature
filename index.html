@@ -249,6 +249,11 @@
   #vragen .art--tuft { width: 200px; margin-top: var(--s-7); }
   @media (max-width: 1023px) { #vragen .art--tuft { display: none; } }
 
+  /* the drawings that stand in for photographs (assets/art, drawn by tools/draw-art.mjs): whole, on a soft ground */
+  img.art-img { object-fit: contain !important; object-position: 50% 100%; box-sizing: border-box; padding: 6% 6% 4%; background: var(--p-surface); }
+  .ground-surface img.art-img { background: var(--p-bg); }
+  .wall > img.art-img { padding: 8% 4% 4%; }
+
   /* footer: the client's own logo file; multiply drops its white ground onto the page ground */
   .footer__brand { background: var(--bg); }
   .footer__logo { display: block; width: 200px; height: auto; mix-blend-mode: multiply; clip-path: inset(3%); }
@@ -292,22 +297,22 @@
         <div class="nav__menu">
           <div class="wrap grid">
             <a class="menu-card span-3" href="#natuur">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f112958315-500.jpg" alt="Een atalanta op een rode zonnehoed" data-source="stand-in" data-subject="vlinder op zonnehoed" width="1280" height="864" loading="lazy" decoding="async"></div>
+              <div class="panel"><img class="frame__img art-img" src="assets/art/natuur-dieren.svg" alt="Tekening van een boompje met een roodborstje, bloeiende zonnehoeden, een vlinder en een bij" width="400" height="400" loading="lazy" decoding="async"></div>
               <span class="t-card">Ruimte voor natuur</span>
               <span class="t-small muted">Bodem, water, planten en dieren</span>
             </a>
             <a class="menu-card span-3" href="#werkwijze">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f131781725-500.jpg" alt="Een getekende tuinplattegrond op papier" data-source="stand-in" data-subject="tuinplattegrond" width="1280" height="884" loading="lazy" decoding="async"></div>
+              <div class="panel"><img class="frame__img art-img" src="assets/art/stap-3.svg" alt="Tekening van een schetsontwerp op papier met borders, een pad en bomen" width="520" height="400" loading="lazy" decoding="async"></div>
               <span class="t-card">Vijf stappen</span>
               <span class="t-small muted">Van kennismaking tot beplantingsplan</span>
             </a>
             <a class="menu-card span-3" href="#online">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f149232648-500.jpg" alt="Een tuin achter een houten hek met kruiden, groenten en goudsbloemen" data-source="stand-in" data-subject="tuin met kruiden en groenten" width="500" height="376" loading="lazy" decoding="async"></div>
+              <div class="panel"><img class="frame__img art-img" src="assets/art/tuin-particulier.svg" alt="Tekening van een tuin met een boom en een roodborstje, een besstruik met een egel en een bloeiende border" width="520" height="400" loading="lazy" decoding="async"></div>
               <span class="t-card">Online tuinontwerp</span>
               <span class="t-small muted">Waar je ook woont</span>
             </a>
             <a class="menu-card span-3" href="#tuinen">
-              <div class="panel"><img class="frame__img" src="assets/img/photo-f71591160-500.jpg" alt="Een tuinvijver met waterlelies tussen grassen en struiken" data-source="stand-in" data-subject="tuinvijver" width="1280" height="854" loading="lazy" decoding="async"></div>
+              <div class="panel"><img class="frame__img art-img" src="assets/art/natuur-inheems.svg" alt="Tekening van inheemse planten: schermbloemen, kaardebollen, grassen en een lieveheersbeestje" width="400" height="400" loading="lazy" decoding="async"></div>
               <span class="t-card">Inspiratie</span>
               <span class="t-small muted">Borders, paden en water</span>
             </a>
@@ -370,9 +375,8 @@
           <li><span class="rows__name">Natuur- en dierenliefhebbers</span><p>Vlinders, bijen, zingende vogels en scharrelende egels. Je tuin wordt een waardevolle schakel voor de natuur in de buurt.</p></li>
           <li><span class="rows__name">Bewoners van nieuwbouwwijken</span><p>We maken van een kale nieuwbouwtuin een koele, groene plek waar regenwater moeiteloos de bodem in zakt.</p></li>
         </ul>
-        <!-- stand-in: replace with a photograph of a private garden Tuin van Nature designed -->
         <div class="frame frame--photo frame--split span-6 start-7">
-          <img class="frame__img" src="assets/img/photo-f130157397-960.jpg" srcset="assets/img/photo-f130157397-500.jpg 500w, assets/img/photo-f130157397-960.jpg 960w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een weelderige border met bieslook, kruiden en vaste planten" loading="lazy" data-source="stand-in" data-subject="kruidenborder" width="960" height="540" decoding="async">
+          <img class="frame__img art-img" src="assets/art/tuin-particulier.svg" alt="Tekening van een tuin met een boom en een roodborstje, een besstruik met een egel en een bloeiende border" width="520" height="400" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -387,17 +391,17 @@
         <article class="card card--row card--open span-4">
           <h3>Bedrijven en kantoren</h3>
           <p>Een groene werkomgeving geeft je pand een duurzame uitstraling, verlaagt hittestress en biedt medewerkers een plek om op te laden.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/photo-f79912411-960.jpg" srcset="assets/img/photo-f79912411-500.jpg 500w, assets/img/photo-f79912411-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 50vw" alt="Mensen op een bank rond een boom tussen grassen en vaste planten" loading="lazy" data-source="stand-in" data-subject="groen bedrijfsterrein" width="960" height="640" decoding="async"></div>
+          <div class="panel"><img class="frame__img art-img" src="assets/art/zakelijk-kantoor.svg" alt="Tekening van een kantoorpand met een boom, een bankje en beplanting" width="480" height="360" loading="lazy" decoding="async"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Scholen en kinderopvang</h3>
           <p>Van versteend plein naar groene ontdekplek, waar kinderen de natuur spelenderwijs leren kennen, meer bewegen en creatief zijn.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/photo-f109502891-960.jpg" srcset="assets/img/photo-f109502891-500.jpg 500w, assets/img/photo-f109502891-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 50vw" alt="Een natuurspeelplaats met zandheuvels, boomstammen en water" loading="lazy" data-source="stand-in" data-subject="natuurspeelplaats" width="960" height="720" decoding="async"></div>
+          <div class="panel"><img class="frame__img art-img" src="assets/art/zakelijk-school.svg" alt="Tekening van een natuurspeelplek met een schommel in een boom, boomstammen, een zandheuvel en stapstenen" width="480" height="360" loading="lazy" decoding="async"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Zorginstellingen</h3>
           <p>Veilige, toegankelijke belevingstuinen met geurende kruiden en rustige hoekjes, voor het welzijn en herstel van bewoners en cliënten.</p>
-          <div class="panel"><img class="frame__img" src="assets/img/photo-f46811400-960.jpg" srcset="assets/img/photo-f46811400-500.jpg 500w, assets/img/photo-f46811400-960.jpg 960w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 75vw, 50vw" alt="Een houten bank en boomstronken tussen vaste planten in een belevingstuin" loading="lazy" data-source="stand-in" data-subject="belevingstuin" width="960" height="640" decoding="async"></div>
+          <div class="panel"><img class="frame__img art-img" src="assets/art/zakelijk-zorg.svg" alt="Tekening van een bankje onder een boom tussen lavendel en kruiden, met een slingerend pad" width="480" height="360" loading="lazy" decoding="async"></div>
         </article>
       </div>
     </div>
@@ -411,19 +415,19 @@
       <div class="grid fill nat-grid">
         <article class="card card--row card--open span-3">
           <div class="nat-text"><h3 class="card__title">Trekt bijen, vlinders en vogels aan</h3><p class="card__text">Gevarieerde beplanting die bloeit van voorjaar tot herfst, met schuil- en nestplekken voor vogels en egels.</p></div>
-            <div class="panel"><img class="frame__img" src="assets/img/photo-f112958315-960.jpg" srcset="assets/img/photo-f112958315-960.jpg 960w, assets/img/photo-f112958315.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een atalanta op een rode zonnehoed" loading="lazy" data-source="stand-in" data-subject="vlinder op zonnehoed" width="1280" height="864" decoding="async"></div>
+            <div class="panel"><img class="frame__img art-img" src="assets/art/natuur-dieren.svg" alt="Tekening van een boompje met een roodborstje, bloeiende zonnehoeden, een vlinder en een bij" width="400" height="400" loading="lazy" decoding="async"></div>
           </article>
         <article class="card card--row card--open span-3">
           <div class="nat-text"><h3 class="card__title">Houdt de bodem gezond en levend</h3><p class="card__text">We onderzoeken de bodemsoort en waterdoorlatendheid, en ontwerpen zo dat het bodemleven de ruimte krijgt.</p></div>
-            <div class="panel"><img class="frame__img" src="assets/img/photo-f6611190-960.jpg" srcset="assets/img/photo-f6611190-960.jpg 960w, assets/img/photo-f6611190.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Twee handen in losse, donkere tuingrond" loading="lazy" data-source="stand-in" data-subject="handen in tuingrond" width="1280" height="960" decoding="async"></div>
+            <div class="panel"><img class="frame__img art-img" src="assets/art/natuur-bodem.svg" alt="Tekening van planten met hun wortels in een levende bodem met regenwormen" width="400" height="400" loading="lazy" decoding="async"></div>
           </article>
         <article class="card card--row card--open span-3">
           <div class="nat-text"><h3 class="card__title">Vangt regenwater op in de tuin</h3><p class="card__text">Minder verharding, waterdoorlatende materialen en een wadi. Zo kan je tuin tegen droogte én tegen hevige regen.</p></div>
-          <div class="panel"><img class="frame__img" src="assets/img/photo-f57077810-960.jpg" srcset="assets/img/photo-f57077810-960.jpg 960w, assets/img/photo-f57077810.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een beplante wateropvang met grassen en stenen traptreden" loading="lazy" data-source="stand-in" data-subject="regentuin wateropvang" width="1280" height="853" decoding="async"></div>
+          <div class="panel"><img class="frame__img art-img" src="assets/art/natuur-water.svg" alt="Tekening van een regenwolk boven een beplante wadi met water en stapstenen" width="400" height="400" loading="lazy" decoding="async"></div>
         </article>
         <article class="card card--row card--open span-3">
           <div class="nat-text"><h3 class="card__title">Kiest inheemse en gebiedseigen planten</h3><p class="card__text">Planten die voedsel en leefruimte bieden aan insecten, met zaden en structuur die ook in de winter iets geven.</p></div>
-          <div class="panel"><img class="frame__img" src="assets/img/photo-f141925252-960.jpg" srcset="assets/img/photo-f141925252-960.jpg 960w, assets/img/photo-f141925252.jpg 1280w" sizes="(max-width: 639px) 100vw, 50vw" alt="Een bloemenweide met kaasjeskruid, gele bloemen en grassen" loading="lazy" data-source="stand-in" data-subject="bloemenweide" width="1168" height="1280" decoding="async"></div>
+          <div class="panel"><img class="frame__img art-img" src="assets/art/natuur-inheems.svg" alt="Tekening van inheemse planten: schermbloemen, kaardebollen, grassen en een lieveheersbeestje" width="400" height="400" loading="lazy" decoding="async"></div>
         </article>
       </div>
     </div>
@@ -441,11 +445,11 @@
           <li data-peek-to="s5" tabindex="0"><span class="rows__name">Beplantingsplan en realisatie</span><p>Een plattegrond en plantenlijst, plus advies over natuurvriendelijk onderhoud. We stemmen af met de hovenier.</p><span class="rows__value">Stap 5</span></li>
         </ul>
         <div class="frame frame--photo frame--fill span-6 start-7">
-          <img class="frame__img" data-peek-for="s1" src="assets/img/photo-f194939390-960.jpg" srcset="assets/img/photo-f194939390-960.jpg 960w, assets/img/photo-f194939390.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een wilde border met knautia, wikke en grassen" data-source="stand-in" data-subject="wilde border" width="1280" height="960" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s2" src="assets/img/photo-f177572157-960.jpg" srcset="assets/img/photo-f177572157-960.jpg 960w, assets/img/photo-f177572157.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een bij op gele guldenroede" data-source="stand-in" data-subject="bij op guldenroede" hidden width="1280" height="853" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s3" src="assets/img/photo-f131781725-960.jpg" srcset="assets/img/photo-f131781725-960.jpg 960w, assets/img/photo-f131781725.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een getekende tuinplattegrond op papier" data-source="stand-in" data-subject="tuinplattegrond" hidden width="1280" height="884" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s4" src="assets/img/photo-f121333543-960.jpg" srcset="assets/img/photo-f121333543-960.jpg 960w, assets/img/photo-f121333543.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Een brede border met vaste planten langs een tuinmuur" data-source="stand-in" data-subject="border langs muur" hidden width="1280" height="622" loading="lazy" decoding="async">
-          <img class="frame__img" data-peek-for="s5" src="assets/img/photo-f112098985-960.jpg" srcset="assets/img/photo-f112098985-960.jpg 960w, assets/img/photo-f112098985.jpg 1280w" sizes="(max-width: 639px) 100vw, 60vw" alt="Witte schermbloemen tussen hoog gras" data-source="stand-in" data-subject="schermbloemen" hidden width="1280" height="853" loading="lazy" decoding="async">
+          <img class="frame__img art-img" data-peek-for="s1" src="assets/art/stap-1.svg" alt="Tekening van een tuintafel met twee stoelen en koffie onder een boom" width="520" height="400" loading="lazy" decoding="async">
+          <img class="frame__img art-img" data-peek-for="s2" hidden src="assets/art/stap-2.svg" alt="Tekening van een vergrootglas boven een plant met een lieveheersbeestje, met de zon en een slak" width="520" height="400" loading="lazy" decoding="async">
+          <img class="frame__img art-img" data-peek-for="s3" hidden src="assets/art/stap-3.svg" alt="Tekening van een schetsontwerp op papier met borders, een pad en bomen" width="520" height="400" loading="lazy" decoding="async">
+          <img class="frame__img art-img" data-peek-for="s4" hidden src="assets/art/stap-4.svg" alt="Tekening van een ontwerp op schaal met een terras, bomen, een vijver en maatvoering" width="520" height="400" loading="lazy" decoding="async">
+          <img class="frame__img art-img" data-peek-for="s5" hidden src="assets/art/stap-5.svg" alt="Tekening van een bloeiende border met plantenlabels, een gieter en een schop" width="520" height="400" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
@@ -536,12 +540,11 @@
         <h2 id="tuinen-h">Inspiratie voor een natuurlijke tuin. <span class="muted">Een tuin die leeft, groeit en blijft verrassen.</span></h2>
         <p>Bloemen die dansen in de wind, vlinders, vogels die schuilen in het groen en het geluid van kabbelend water. En ondertussen pluk je een appel, verse bessen of geurige kruiden voor in de keuken.</p>
       </div>
-      <!-- stand-ins: replace with photographs of gardens Tuin van Nature designed -->
       <div class="wall fill">
-        <img src="assets/img/photo-f174490601.jpg" srcset="assets/img/photo-f174490601-960.jpg 960w, assets/img/photo-f174490601.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een border met rode en roze vaste planten tussen siergrassen" loading="lazy" data-source="stand-in" data-subject="border met vaste planten" style="object-position: 62% 92%" width="1280" height="965" decoding="async">
-        <img src="assets/img/photo-f112841438.jpg" srcset="assets/img/photo-f112841438-960.jpg 960w, assets/img/photo-f112841438.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een insectenhotel en egelhuis van dakpannen en hout" loading="lazy" data-source="stand-in" data-subject="insectenhotel" width="1280" height="883" decoding="async">
-        <img src="assets/img/photo-f71591160.jpg" srcset="assets/img/photo-f71591160-960.jpg 960w, assets/img/photo-f71591160.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een tuinvijver met waterlelies tussen grassen en struiken" loading="lazy" data-source="stand-in" data-subject="tuinvijver" width="1280" height="854" decoding="async">
-        <img src="assets/img/photo-f20651567.jpg" srcset="assets/img/photo-f20651567-960.jpg 960w, assets/img/photo-f20651567.jpg 1280w" sizes="(max-width: 639px) 70vw, 48vw" alt="Een egel in het gras" loading="lazy" data-source="stand-in" data-subject="egel" style="object-position: 40% 50%" width="1280" height="960" decoding="async">
+        <img class="art-img" src="assets/art/wall-border.svg" alt="Tekening van een border met zonnehoeden, schermbloemen en siergrassen" width="310" height="480" loading="lazy" decoding="async">
+        <img class="art-img" src="assets/art/wall-hotel.svg" alt="Tekening van een insectenhotel en een egelhuis van hout" width="310" height="480" loading="lazy" decoding="async">
+        <img class="art-img" src="assets/art/wall-vijver.svg" alt="Tekening van een tuinvijver met waterlelies, een kikker, lisdodden en een libel" width="310" height="480" loading="lazy" decoding="async">
+        <img class="art-img" src="assets/art/wall-egel.svg" alt="Tekening van een egel in het gras onder een besstruik" width="310" height="480" loading="lazy" decoding="async">
       </div>
       </div>
       <div class="group tu-more">
@@ -549,9 +552,8 @@
           <h3 class="span-5 tu-h">Genieten van de natuur, gewoon in je eigen tuin</h3>
           <p class="span-6 start-7 t-lead">Een natuurlijke tuin staat nooit stil. Planten groeien, vruchten rijpen en dieren vinden hun weg. Of je nu kiest voor een landelijke tuin, een groene oase of ruimte voor eigen oogst: samen geven we jouw tuin een eigen, natuurlijk karakter.</p>
         </div>
-        <!-- stand-in: replace with a photograph of fruit or a kitchen garden Tuin van Nature designed -->
         <div class="frame frame--photo tu-photo fill">
-          <img class="frame__img" src="assets/img/photo-f119282823.jpg" srcset="assets/img/photo-f119282823-960.jpg 960w, assets/img/photo-f119282823.jpg 1280w" sizes="100vw" alt="Rijpende rode bessen aan een struik" loading="lazy" data-source="stand-in" data-subject="rode bessen" width="1280" height="960" decoding="async" style="object-position: 50% 62%">
+          <img class="frame__img art-img" src="assets/art/eetbaar.svg" alt="Tekening van appelbomen, een bessenstruik, kruiden en een mand met appels" width="960" height="320" loading="lazy" decoding="async">
         </div>
         <div class="grid tu-themes">
           <div class="span-4"><h4>Ruimte voor dieren</h4><p>Met de juiste beplanting, een beschut hoekje, een stapelmuurtje of een takkenril komt er vanzelf meer leven in de tuin.</p></div>
@@ -576,9 +578,8 @@
           <p>Samen creëren we een tuin die groeit, leeft en elk seizoen iets moois te bieden heeft.</p>
           <div class="btn-row"><a class="btn btn--primary" href="#contact">Plan een kennismaking<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
         </div>
-        <!-- stand-in: replace with a portrait of Twan in a garden or by a tree -->
         <div class="frame frame--photo frame--fill span-4 start-9 ov-photo">
-          <img class="frame__img" src="assets/img/photo-f38097292-960.jpg" srcset="assets/img/photo-f38097292-500.jpg 500w, assets/img/photo-f38097292-960.jpg 840w" sizes="(max-width: 639px) 100vw, (max-width: 1023px) 90vw, 30vw" alt="Een oude beuk met een brede kroon van jong groen blad" loading="lazy" data-source="stand-in" data-subject="beuk" width="840" height="1120" decoding="async">
+          <img class="frame__img art-img" src="assets/art/over-boom.svg" alt="Tekening van een oude beuk met een brede kroon en een roodborstje" width="360" height="480" loading="lazy" decoding="async">
         </div>
       </div>
     </div>
